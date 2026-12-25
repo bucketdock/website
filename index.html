@@ -3,72 +3,164 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BucketDock — Native macOS browser for S3-compatible storage</title>
+    <title>BucketDock | Open-Source S3 Client for macOS</title>
     <meta
       name="description"
-      content="A fast, native macOS desktop app for AWS S3, Cloudflare R2, Hetzner Object Storage and other S3-compatible providers. Browse, upload, download, copy between buckets — without the AWS console."
+      content="Browse Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Preview files, upload folders, and copy data between providers with BucketDock."
     />
+    <meta name="robots" content="max-image-preview:large" />
     <meta name="theme-color" content="#0a0a0d" />
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="assets/favicon-32.png"
-    />
-    <link rel="apple-touch-icon" href="assets/icon-512.png" />
     <link rel="canonical" href="https://bucketdock.com/" />
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/icon-512.png" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="BucketDock — Native macOS browser for S3-compatible storage"
-    />
+    <meta property="og:site_name" content="BucketDock" />
+    <meta property="og:title" content="BucketDock | Open-Source S3 Client for macOS" />
     <meta
       property="og:description"
-      content="A fast, native macOS desktop app for AWS S3, Cloudflare R2, Hetzner Object Storage and other S3-compatible providers."
+      content="Browse Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Preview files, upload folders, and copy data between providers with BucketDock."
     />
     <meta property="og:url" content="https://bucketdock.com/" />
-    <meta
-      property="og:image"
-      content="https://bucketdock.com/assets/icon-512.png"
-    />
+    <meta property="og:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
+    <meta property="og:image:width" content="2624" />
+    <meta property="og:image:height" content="1784" />
+    <meta property="og:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BucketDock | Open-Source S3 Client for macOS" />
+    <meta
+      name="twitter:description"
+      content="Browse Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Preview files, upload folders, and copy data between providers with BucketDock."
+    />
+    <meta name="twitter:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
+    <meta name="twitter:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://bucketdock.com/#website",
+            "name": "BucketDock",
+            "url": "https://bucketdock.com/",
+            "inLanguage": "en",
+            "about": {
+              "@id": "https://bucketdock.com/#app"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://bucketdock.com/#app",
+            "name": "BucketDock",
+            "url": "https://bucketdock.com/",
+            "description": "BucketDock is a free, open-source S3 client for macOS. Browse buckets, preview files, and copy folders between Amazon S3, Cloudflare R2, Hetzner Object Storage, and other S3-compatible services.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS",
+            "processorRequirements": "Apple silicon or Intel",
+            "image": "https://bucketdock.com/assets/icon-512.png",
+            "screenshot": "https://bucketdock.com/assets/bucketdock-app-screenshot.png",
+            "installUrl": "https://bucketdock.com/install.html",
+            "downloadUrl": "https://github.com/bucketdock/bucketdock/releases/latest",
+            "softwareHelp": {
+              "@type": "TechArticle",
+              "@id": "https://bucketdock.com/docs.html",
+              "name": "BucketDock documentation",
+              "url": "https://bucketdock.com/docs.html"
+            },
+            "license": "https://github.com/bucketdock/bucketdock/blob/main/LICENSE",
+            "sameAs": "https://github.com/bucketdock/bucketdock",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "url": "https://bucketdock.com/install.html"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://bucketdock.com/#faq",
+            "name": "Frequently asked questions about BucketDock",
+            "about": {
+              "@id": "https://bucketdock.com/#app"
+            },
+            "isPartOf": {
+              "@id": "https://bucketdock.com/#website"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is BucketDock free to use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. BucketDock is free to download, and the source code is available under the Apache License 2.0. Your storage provider may charge for storage, requests, and data transfers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need a BucketDock account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. BucketDock connects directly to your storage provider from your Mac. Use the access key ID and secret access key from your provider to add a connection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which storage providers does BucketDock support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "BucketDock has built-in settings for Amazon S3, Cloudflare R2, and Hetzner Object Storage. Use the S3-Compatible option for services such as MinIO and Backblaze B2."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I copy files from Amazon S3 to Cloudflare R2?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Select the files or folders in your S3 bucket, choose Copy to, and pick your R2 bucket. BucketDock transfers the files through your Mac and keeps the originals in S3."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where does BucketDock store my access keys?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "BucketDock saves secret access keys in the macOS Keychain. It stores access key IDs and other connection settings in a local file on your Mac."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Macs can run BucketDock?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "BucketDock is available for macOS on Apple silicon and Intel Macs. The download guide shows which disk image to choose for your Mac."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
   </head>
   <body>
     <header class="nav">
       <div class="container nav-inner">
         <a class="brand" href="/">
-          <img
-            src="assets/logo.svg"
-            alt="BucketDock logo"
-            width="28"
-            height="28"
-          />
+          <img src="assets/logo.svg" alt="" width="28" height="28" />
           BucketDock
         </a>
-        <nav class="nav-links">
-          <a href="#features">Features</a>
-          <a href="docs.html">Docs</a>
-          <a href="install.html">Install</a>
-          <a
-            href="https://github.com/bucketdock/bucketdock"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
-        </nav>
         <button
           class="nav-menu-btn"
-          id="nav-open"
-          aria-label="Open menu"
+          aria-label="Toggle navigation"
           aria-expanded="false"
-          aria-controls="nav-overlay"
+          aria-controls="nav-links"
         >
           <svg
+            aria-hidden="true"
             width="18"
             height="18"
             viewBox="0 0 18 18"
@@ -82,78 +174,57 @@
             <line x1="2" y1="13" x2="16" y2="13" />
           </svg>
         </button>
+        <nav class="nav-links" id="nav-links" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="docs.html">Docs</a>
+          <a href="/#faq">FAQ</a>
+          <a href="install.html">Download</a>
+          <a href="https://github.com/bucketdock/bucketdock">GitHub</a>
+        </nav>
       </div>
     </header>
-
-    <!-- Mobile full-screen nav overlay -->
-    <div
-      id="nav-overlay"
-      class="nav-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Site navigation"
-    >
-      <button class="nav-overlay-close" id="nav-close" aria-label="Close menu">
-        &times;
-      </button>
-      <nav class="nav-overlay-links">
-        <a href="index.html" class="is-current">Home</a>
-        <a href="docs.html">Docs</a>
-        <a href="install.html">Install</a>
-        <a
-          href="https://github.com/bucketdock/bucketdock"
-          target="_blank"
-          rel="noopener"
-          >GitHub ↗</a
-        >
-      </nav>
-    </div>
 
     <main>
       <section class="hero">
         <div class="container">
-          <h1>An open-source S3 client<br />for macOS.</h1>
+          <h1>
+            An <span class="nowrap">open-source</span>
+            <span class="nowrap">S3 client</span><br />
+            <span class="accent">for macOS</span>
+          </h1>
           <p>
-            Connect AWS S3, Cloudflare R2, Hetzner Object Storage and any
-            S3-compatible endpoint. Browse buckets, upload, download and copy
-            between providers — from a native Mac app.
+            BucketDock brings Amazon S3, Cloudflare R2, and Hetzner Object
+            Storage into one window. Browse buckets, preview files, and copy
+            folders between providers.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="install.html"
-              >Download for macOS</a
-            >
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/bucketdock/bucketdock"
-              target="_blank"
-              rel="noopener"
-              >View source</a
-            >
+            <a class="btn btn-primary" href="install.html">Download for macOS</a>
+            <a class="btn btn-secondary" href="https://github.com/bucketdock/bucketdock">View on GitHub</a>
           </div>
           <div class="hero-meta">
-            Developer preview · Apple Silicon &amp; Intel · Secrets in Keychain
-            ·
-            <a href="install.html#macos-notice">first-launch install notes</a>
+            Free developer preview · Apple silicon and Intel
+            <span class="separator" aria-hidden="true">·</span>
+            <a href="install.html#macos-notice">First launch on macOS</a>
           </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="container">
-          <div class="panel">
-            <img
-              src="assets/bucketdock-app-screenshot.png"
-              alt="BucketDock screenshot"
-            />
-          </div>
+          <img
+            class="app-preview"
+            src="assets/bucketdock-app-screenshot.png"
+            alt="BucketDock showing folders in a Hetzner bucket and the progress of file transfers."
+            width="2624"
+            height="1784"
+            fetchpriority="high"
+          />
         </div>
       </section>
 
       <section id="features">
         <div class="container">
+          <div class="section-title">
+            <h2>Manage S3 buckets from your Mac</h2>
+          </div>
           <div class="grid">
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -167,15 +238,15 @@
                   />
                 </svg>
               </div>
-              <h3>Multi-provider</h3>
+              <h3>Switch between accounts</h3>
               <p>
-                AWS S3, Cloudflare R2, Hetzner Object Storage, MinIO, Backblaze
-                B2 and any S3-compatible endpoint. Save as many connection
-                profiles as you need.
+                Save a connection for each account. Switch between buckets
+                in the sidebar, including buckets that use their own access
+                keys.
               </p>
             </div>
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -189,16 +260,15 @@
                   />
                 </svg>
               </div>
-              <h3>Bucket browser</h3>
+              <h3>Find the file you need</h3>
               <p>
-                Single-row toolbar with back / forward, a clickable bottom path
-                bar, and disclosure triangles that expand folders inline.
-                Multi-select, drag-and-drop upload, recursive download, filter
-                and sort.
+                Expand folders in place, filter by name, or sort by size and
+                date. Check how much space a folder uses, including its
+                subfolders.
               </p>
             </div>
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -212,14 +282,15 @@
                   />
                 </svg>
               </div>
-              <h3>Transfer queue</h3>
+              <h3>Track every transfer</h3>
               <p>
-                Every upload, download and copy tracked in a bottom dock. Cancel
-                running transfers or retry failures individually.
+                Drag files into a bucket or download an entire folder. Track
+                progress in the queue, cancel a transfer, or retry one that
+                failed.
               </p>
             </div>
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -233,17 +304,15 @@
                   />
                 </svg>
               </div>
-              <h3>Cross-provider copy &amp; move</h3>
+              <h3>Copy between providers</h3>
               <p>
-                Copy or move files and folders between buckets on different
-                providers. Pick a destination from a folder tree, create a new
-                sub-folder inline, and let BucketDock handle the transfer queue.
-                Move only deletes a source after its copy completes
-                successfully.
+                <a href="copy-between-buckets.html">Copy a folder between buckets</a>
+                or move it to another provider. Pick a destination and
+                BucketDock handles the download and upload.
               </p>
             </div>
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -258,14 +327,14 @@
                   <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
-              <h3>Inline preview</h3>
+              <h3>Preview files in place</h3>
               <p>
-                Open images, audio, video, PDFs and plain text directly in the
-                app. No temp files, no downloads.
+                Double-click an image, video, audio file, PDF, or text file to
+                preview it. Use Get Info to check its size, type, and metadata.
               </p>
             </div>
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -279,25 +348,68 @@
                   />
                 </svg>
               </div>
-              <h3>Keychain-backed</h3>
+              <h3>Save keys in Keychain</h3>
               <p>
-                Credentials live in the macOS Keychain. S3 requests are signed
-                by the Rust process — never exposed to the browser runtime.
+                BucketDock saves secret access keys in the macOS Keychain
+                and signs storage requests on your Mac. You connect directly
+                to your provider.
               </p>
             </div>
           </div>
         </div>
       </section>
 
+      <section id="faq" class="container prose">
+        <h2>Frequently asked questions</h2>
+        <h3>Is BucketDock free to use?</h3>
+        <p>
+          Yes. BucketDock is free to download, and the source code is available
+          under the Apache License 2.0. Your storage provider may charge for
+          storage, requests, and data transfers.
+        </p>
+        <h3>Do I need a BucketDock account?</h3>
+        <p>
+          No. BucketDock connects directly to your storage provider from your
+          Mac. Use the access key ID and secret access key from your provider
+          to <a href="docs.html#add-connection">add a connection</a>.
+        </p>
+        <h3>Which storage providers does BucketDock support?</h3>
+        <p>
+          BucketDock has built-in settings for
+          <a href="docs.html#amazon-s3">Amazon S3</a>,
+          <a href="cloudflare-r2.html">Cloudflare R2</a>, and
+          <a href="docs.html#hetzner">Hetzner Object Storage</a>. Use the
+          <a href="docs.html#s3-compatible">S3-Compatible option</a>
+          for services such as MinIO and Backblaze B2.
+        </p>
+        <h3>Can I copy files from Amazon S3 to Cloudflare R2?</h3>
+        <p>
+          Yes. Select the files or folders in your S3 bucket, choose
+          <strong>Copy to</strong>, and pick your R2 bucket. BucketDock
+          <a href="copy-between-buckets.html">transfers the files through
+          your Mac</a> and keeps the originals in S3.
+        </p>
+        <h3>Where does BucketDock store my access keys?</h3>
+        <p>
+          BucketDock saves secret access keys in the macOS Keychain. It stores
+          access key IDs and other <a href="docs.html#storage">connection
+          settings</a> in a local file on your Mac.
+        </p>
+        <h3>Which Macs can run BucketDock?</h3>
+        <p>
+          BucketDock is available for macOS on Apple silicon and Intel Macs.
+          The <a href="install.html#downloads">download guide</a> shows which
+          disk image to choose for your Mac.
+        </p>
+      </section>
+
       <section class="cta">
         <div class="container">
-          <h2>Get BucketDock for macOS</h2>
-          <p>Universal binary, Apple Silicon and Intel. Apache 2.0.</p>
+          <h2>Connect your first bucket</h2>
+          <p>Install BucketDock and add the access keys from your storage provider.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="install.html"
-              >Download for macOS</a
-            >
-            <a class="btn btn-secondary" href="docs.html">Read the docs →</a>
+            <a class="btn btn-primary" href="install.html">Download for macOS</a>
+            <a class="btn btn-secondary" href="docs.html#add-connection">Set up a connection</a>
           </div>
         </div>
       </section>
@@ -305,68 +417,23 @@
 
     <footer>
       <div class="container footer-inner">
-        <div class="brand">
-          <img
-            src="assets/logo.svg"
-            alt="BucketDock logo"
-            width="22"
-            height="22"
-          />
-          <span>BucketDock</span>
-        </div>
-        <div class="footer-links">
+        <a class="brand" href="/">
+          <img src="assets/logo.svg" alt="" width="22" height="22" />
+          BucketDock
+        </a>
+        <nav class="footer-links" aria-label="Footer">
           <a href="docs.html">Docs</a>
-          <a href="install.html">Install</a>
-          <a
-            href="https://github.com/bucketdock/bucketdock"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
-          <a
-            href="https://github.com/bucketdock/bucketdock/blob/main/LICENSE"
-            target="_blank"
-            rel="noopener"
-            >License</a
-          >
-        </div>
+          <a href="cloudflare-r2.html">Cloudflare R2 setup</a>
+          <a href="copy-between-buckets.html">Bucket transfers</a>
+          <a href="install.html">Download</a>
+          <a href="https://github.com/bucketdock/bucketdock">GitHub</a>
+        </nav>
       </div>
-      <div class="container" style="margin-top: 18px; color: var(--text-faint)">
-        © <span id="y"></span> BucketDock. Apache License 2.0. The BucketDock
-        name, logo, icon and official builds are covered by the project's brand
-        policy.
+      <div class="container copyright">
+        © <span id="y"></span> BucketDock contributors.
+        <a href="https://github.com/bucketdock/bucketdock/blob/main/LICENSE">Apache License 2.0</a>
+        · <a href="https://github.com/bucketdock/bucketdock/blob/main/BRAND.md">Brand policy</a>
       </div>
     </footer>
-
-    <script>
-      document.getElementById("y").textContent = new Date().getFullYear();
-
-      (function () {
-        var btn = document.getElementById("nav-open");
-        var closeBtn = document.getElementById("nav-close");
-        var overlay = document.getElementById("nav-overlay");
-        function openMenu() {
-          overlay.classList.add("is-open");
-          btn.setAttribute("aria-expanded", "true");
-          document.body.style.overflow = "hidden";
-          closeBtn.focus();
-        }
-        function closeMenu() {
-          overlay.classList.remove("is-open");
-          btn.setAttribute("aria-expanded", "false");
-          document.body.style.overflow = "";
-          btn.focus();
-        }
-        btn.addEventListener("click", openMenu);
-        closeBtn.addEventListener("click", closeMenu);
-        overlay.addEventListener("click", function (e) {
-          if (e.target === overlay) closeMenu();
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && overlay.classList.contains("is-open"))
-            closeMenu();
-        });
-      })();
-    </script>
   </body>
 </html>

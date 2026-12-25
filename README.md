@@ -1,27 +1,14 @@
-# website
+# BucketDock website
 
-Website for BucketDock - the open-source macOS client for S3-compatible cloud storage.
+[BucketDock](https://bucketdock.com/) is an [open-source S3 client for macOS](https://github.com/bucketdock/bucketdock).
+GitHub Pages serves this directory as a static site. No build step is required.
 
-https://github.com/bucketdock/bucketdock
+## Local preview
 
-## Local Development
+Run `npx serve` in this directory and open the local URL it prints.
 
-This repository contains the static website for BucketDock.
+## Updating the site
 
-To preview it locally, run:
-
-```bash
-npx serve
-```
-
-Then open the local URL shown in your terminal.
-
-Example:
-
-```text
-
-http://localhost:3000
-
-```
-
-The port may be different if `3000` is already in use.
+- When adding a page, link to it from the relevant guide and include its canonical URL in [sitemap.xml](sitemap.xml) and [llms.txt](llms.txt).
+- Keep page titles, descriptions, social previews, and structured data consistent with the visible content.
+- When editing the [homepage FAQ](index.html#faq), update the matching answers in the page’s JSON-LD.

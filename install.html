@@ -3,53 +3,77 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Download &amp; Install · BucketDock</title>
+    <title>Download BucketDock for macOS | Apple Silicon and Intel</title>
     <meta
       name="description"
-      content="Download the current BucketDock macOS developer preview and follow the first-launch install steps for unsigned builds."
+      content="Choose the right BucketDock download for your Mac, install the developer preview, and learn what to do if macOS blocks the app on first launch."
     />
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="assets/favicon-32.png"
-    />
-    <link rel="apple-touch-icon" href="assets/icon-512.png" />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta name="theme-color" content="#0a0a0d" />
     <link rel="canonical" href="https://bucketdock.com/install.html" />
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/icon-512.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BucketDock" />
+    <meta property="og:title" content="Download BucketDock for macOS | Apple Silicon and Intel" />
+    <meta
+      property="og:description"
+      content="Choose the right BucketDock download for your Mac, install the developer preview, and learn what to do if macOS blocks the app on first launch."
+    />
+    <meta property="og:url" content="https://bucketdock.com/install.html" />
+    <meta property="og:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
+    <meta property="og:image:width" content="2624" />
+    <meta property="og:image:height" content="1784" />
+    <meta property="og:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Download BucketDock for macOS | Apple Silicon and Intel" />
+    <meta
+      name="twitter:description"
+      content="Choose the right BucketDock download for your Mac, install the developer preview, and learn what to do if macOS blocks the app on first launch."
+    />
+    <meta name="twitter:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
+    <meta name="twitter:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://bucketdock.com/install.html",
+        "url": "https://bucketdock.com/install.html",
+        "name": "Download BucketDock for macOS | Apple Silicon and Intel",
+        "headline": "Download BucketDock for macOS",
+        "description": "Choose the right BucketDock download for your Mac, install the developer preview, and learn what to do if macOS blocks the app on first launch.",
+        "image": "https://bucketdock.com/assets/bucketdock-app-screenshot.png",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://bucketdock.com/#website"
+        },
+        "about": {
+          "@id": "https://bucketdock.com/#app"
+        }
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
   </head>
   <body>
     <header class="nav">
       <div class="container nav-inner">
         <a class="brand" href="/">
-          <img
-            src="assets/logo.svg"
-            alt="BucketDock logo"
-            width="28"
-            height="28"
-          />
+          <img src="assets/logo.svg" alt="" width="28" height="28" />
           BucketDock
         </a>
-        <nav class="nav-links">
-          <a href="index.html#features">Features</a>
-          <a href="docs.html">Docs</a>
-          <a href="install.html">Install</a>
-          <a
-            href="https://github.com/bucketdock/bucketdock"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
-        </nav>
         <button
           class="nav-menu-btn"
-          id="nav-open"
-          aria-label="Open menu"
+          aria-label="Toggle navigation"
           aria-expanded="false"
-          aria-controls="nav-overlay"
+          aria-controls="nav-links"
         >
           <svg
+            aria-hidden="true"
             width="18"
             height="18"
             viewBox="0 0 18 18"
@@ -63,73 +87,48 @@
             <line x1="2" y1="13" x2="16" y2="13" />
           </svg>
         </button>
+        <nav class="nav-links" id="nav-links" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="docs.html">Docs</a>
+          <a href="/#faq">FAQ</a>
+          <a href="install.html" aria-current="page">Download</a>
+          <a href="https://github.com/bucketdock/bucketdock">GitHub</a>
+        </nav>
       </div>
     </header>
 
-    <!-- Mobile full-screen nav overlay -->
-    <div
-      id="nav-overlay"
-      class="nav-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Site navigation"
-    >
-      <button class="nav-overlay-close" id="nav-close" aria-label="Close menu">
-        &times;
-      </button>
-      <nav class="nav-overlay-links">
-        <a href="index.html">Home</a>
-        <a href="docs.html">Docs</a>
-        <a href="install.html" class="is-current">Install</a>
-        <a
-          href="https://github.com/bucketdock/bucketdock"
-          target="_blank"
-          rel="noopener"
-          >GitHub ↗</a
-        >
-      </nav>
-    </div>
-
     <main>
-      <section class="hero" style="padding-bottom: 40px">
+      <section class="hero">
         <div class="container">
-          <h1>Download &amp; install BucketDock</h1>
+          <h1>Download BucketDock for macOS</h1>
           <p>
-            Current public releases are unsigned developer-preview builds.
-            Download the DMG that matches your Mac, drag BucketDock into
-            Applications, and use the first-launch steps below if macOS blocks
-            the app after download.
+            Get the free developer preview for Apple silicon or Intel Macs.
+            Open the latest release on GitHub and choose the disk image
+            that matches your Mac.
           </p>
           <div class="hero-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/bucketdock/bucketdock/releases/latest"
-              target="_blank"
-              rel="noopener"
-              >Latest preview on GitHub</a
-            >
-            <a class="btn btn-secondary" href="#macos-notice"
-              >First-launch install guide</a
-            >
+            <a class="btn btn-primary" href="https://github.com/bucketdock/bucketdock/releases/latest">View downloads on GitHub</a>
+            <a class="btn btn-secondary" href="#downloads">Which file do I need?</a>
           </div>
           <div class="hero-meta">
-            Ad-hoc signed for development · Not Apple Developer ID signed · Not
-            notarized yet
+            This preview is not signed with an Apple Developer ID or notarized.
+            <a href="#macos-notice">First-launch help</a>
           </div>
         </div>
       </section>
 
-      <section style="padding-top: 0">
+      <section id="downloads">
         <div class="container">
-          <div class="notice-banner" id="macos-notice">
-            <strong>macOS notice.</strong> BucketDock is not yet signed with
-            Apple Developer ID and is not notarized. macOS may show
-            “BucketDock.app” is damaged or refuse to open it after download.
-            That is expected for the current developer-preview build.
+          <div class="section-title">
+            <h2>Choose the right download</h2>
+            <p>
+              Open the Apple menu and choose <strong>About This Mac</strong>.
+              Look for <strong>Chip</strong> or <strong>Processor</strong>.
+            </p>
           </div>
           <div class="grid">
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -143,21 +142,14 @@
                   />
                 </svg>
               </div>
-              <h3>macOS · Apple Silicon</h3>
-              <p>For M1, M2, M3 and newer Macs. Download the latest DMG.</p>
-              <p style="margin-top: 12px">
-                <a
-                  class="btn btn-secondary"
-                  style="padding: 8px 14px; font-size: 13px"
-                  href="https://github.com/bucketdock/bucketdock/releases/latest"
-                  target="_blank"
-                  rel="noopener"
-                  >Get .dmg (aarch64)</a
-                >
+              <h3>Apple silicon</h3>
+              <p>
+                If you see <strong>Chip</strong> followed by an Apple
+                chip name, download the file ending in <code>_aarch64.dmg</code>.
               </p>
             </div>
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -171,21 +163,14 @@
                   />
                 </svg>
               </div>
-              <h3>macOS · Intel</h3>
-              <p>For Intel-based Macs. Download the latest DMG.</p>
-              <p style="margin-top: 12px">
-                <a
-                  class="btn btn-secondary"
-                  style="padding: 8px 14px; font-size: 13px"
-                  href="https://github.com/bucketdock/bucketdock/releases/latest"
-                  target="_blank"
-                  rel="noopener"
-                  >Get .dmg (x86_64)</a
-                >
+              <h3>Intel</h3>
+              <p>
+                If you see Intel next to <strong>Processor</strong>,
+                download the file ending in <code>_x64.dmg</code>.
               </p>
             </div>
             <div class="card">
-              <div class="icon">
+              <div class="icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -199,164 +184,121 @@
                   />
                 </svg>
               </div>
-              <h3>From source</h3>
+              <h3>Build from source</h3>
               <p>
-                Clone the repository and build it locally with
-                <code>pnpm tauri build</code>.
-              </p>
-              <p style="margin-top: 12px">
-                <a
-                  class="btn btn-ghost"
-                  style="padding: 8px 14px; font-size: 13px"
-                  href="docs.html#build-from-source"
-                  >Build instructions →</a
-                >
+                To compile the app on your Mac, follow the
+                <a href="docs.html#build-from-source">BucketDock build instructions</a>.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section>
-        <div class="container">
-          <div class="panel install-panel">
-            <div class="install-copy">
-              <h2>How to open the current preview build</h2>
-              <p>
-                Install the app normally first. Only use Terminal if macOS
-                blocks the first launch.
-              </p>
-              <ol class="install-steps">
-                <li>
-                  Download the latest DMG from GitHub Releases
-                  <a
-                    href="https://github.com/bucketdock/bucketdock/releases"
-                    target="_blank"
-                    rel="noopener"
-                    >https://github.com/bucketdock/bucketdock/releases</a
-                  >
-                  .
-                </li>
-                <li>
-                  Open the DMG and drag <code>BucketDock.app</code> into
-                  <code>Applications</code>.
-                </li>
-                <li>
-                  If you see a damaged or blocked-app message, open
-                  <strong>Terminal.app</strong> from <code>Applications</code> →
-                  <code>Utilities</code> → <code>Terminal</code>.
-                </li>
-                <li>Paste the commands below and press <code>Return</code>.</li>
-              </ol>
-              <pre><code>xattr -dr com.apple.quarantine /Applications/BucketDock.app
-open /Applications/BucketDock.app</code></pre>
-              <p class="small-note">
-                You only need to run these commands after moving BucketDock into
-                <code>Applications</code>. If you later replace the app with a
-                newer downloaded build, you may need to run them again.
-              </p>
-            </div>
-            <div class="card">
-              <div class="icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
-                  />
-                </svg>
-              </div>
-              <h3>What these commands do</h3>
-              <p>
-                <code>xattr -dr com.apple.quarantine ...</code> removes the
-                quarantine attribute that macOS added because the app came from
-                the internet.
-              </p>
-              <p>
-                <code>open ...</code> launches BucketDock immediately after the
-                quarantine flag is removed.
-              </p>
-              <p class="small-note">
-                These commands touch only
-                <code>/Applications/BucketDock.app</code>. They do not disable
-                Gatekeeper for the rest of your Mac.
-              </p>
-            </div>
-          </div>
-        </div>
+      <section class="container prose">
+        <h2 id="install">Install BucketDock on your Mac</h2>
+        <ol>
+          <li>
+            Download the matching <code>.dmg</code> from the
+            <a href="https://github.com/bucketdock/bucketdock/releases/latest">latest
+            BucketDock release</a> under <strong>Assets</strong>.
+          </li>
+          <li>
+            Open the disk image and drag <strong>BucketDock</strong> into
+            <strong>Applications</strong>.
+          </li>
+          <li>
+            Open BucketDock from Applications. Click <strong>+</strong>
+            in the sidebar to <a href="docs.html#add-connection">connect
+            your first bucket</a>.
+          </li>
+        </ol>
       </section>
 
-      <section>
+      <section id="macos-notice">
         <div class="container">
           <div class="section-title">
-            <h2>What you may see on first launch</h2>
-            <p>
-              These dialogs are normal for the current preview build and are the
-              ones most users will see first.
-            </p>
+            <h2>Opening BucketDock for the first time</h2>
           </div>
+          <div class="notice-banner">
+            <h3>What if macOS can’t verify the developer?</h3>
+            After trying to open BucketDock, go to
+            <strong>System Settings &gt; Privacy &amp; Security</strong>
+            and look for the BucketDock alert. Choose <strong>Open Anyway</strong>
+            only if you trust the source and have verified that the app
+            hasn’t been modified. See <a href="https://support.apple.com/en-us/102445">Apple’s
+            guide to opening downloaded apps</a>.
+          </div>
+
+          <details class="preview-help">
+            <summary>Terminal instructions for a verified developer preview</summary>
+            <p>
+              If you’ve verified the official preview and macOS can’t identify
+              the developer, the
+              <a href="https://github.com/bucketdock/bucketdock/releases/latest">release notes</a>
+              include a Terminal option. Skip these commands if macOS reports
+              damage or malware, or if you’re unsure about the download.
+            </p>
+            <p>
+              After moving BucketDock into Applications, open Terminal.
+              The first command removes the download quarantine flag from
+              this app, bypassing its usual first-launch check. The second
+              opens the app.
+            </p>
+            <pre><code>xattr -dr com.apple.quarantine /Applications/BucketDock.app
+open /Applications/BucketDock.app</code></pre>
+          </details>
 
           <div class="shot-grid">
             <article class="shot-card">
               <div class="shot-frame">
                 <img
                   src="assets/macos-damaged-app-warning.png"
-                  alt="macOS warning dialog saying BucketDock.app is damaged and should be moved to the Trash"
-                  width="340"
-                  height="auto"
+                  alt="macOS reports that BucketDock.app is damaged and offers to move it to the Trash."
+                  width="372"
+                  height="392"
+                  loading="lazy"
                 />
               </div>
               <div>
-                <h3>The “BucketDock.app is damaged” warning</h3>
+                <h3>“BucketDock.app” is damaged</h3>
                 <p>
-                  This happens because the current public build is a developer
-                  preview. It is not Apple Developer ID signed and not notarized
-                  yet, so macOS keeps it in quarantine after download.
+                  A damaged app warning can mean the file was changed or
+                  corrupted. Discard that copy and download the disk image
+                  again from the
+                  <a href="https://github.com/bucketdock/bucketdock/releases/latest">official GitHub release</a>.
                 </p>
                 <p>
-                  After you drag the app to <code>Applications</code>, open
-                  <code>Terminal.app</code> and run:
-                </p>
-                <pre><code>xattr -dr com.apple.quarantine /Applications/BucketDock.app
-open /Applications/BucketDock.app</code></pre>
-                <p class="small-note">
-                  Terminal is located at <code>Applications</code> →
-                  <code>Utilities</code> → <code>Terminal</code>.
+                  If the warning persists, leave the app closed and
+                  <a href="https://github.com/bucketdock/bucketdock/issues">report the issue</a>
+                  with your macOS version and the filename you downloaded.
+                  If macOS detects malware, follow its instructions.
                 </p>
               </div>
             </article>
 
-            <article class="shot-card">
+            <article class="shot-card" id="keychain">
               <div class="shot-frame">
                 <img
                   src="assets/macos-keychain-access-prompt.png"
-                  alt="macOS Keychain permission prompt asking whether BucketDock may access credentials stored under com.bucketdock.app"
-                  width="488"
-                  height="auto"
+                  alt="macOS asks whether BucketDock can access the com.bucketdock.app Keychain item."
+                  width="502"
+                  height="254"
+                  loading="lazy"
                 />
               </div>
               <div>
-                <h3>The Keychain access prompt</h3>
+                <h3>Why does BucketDock ask for Keychain access?</h3>
                 <p>
-                  This popup is macOS asking whether BucketDock may store and
-                  read your S3 secrets in the macOS Keychain under
-                  <code>com.bucketdock.app</code>.
+                  BucketDock uses the macOS Keychain to
+                  <a href="docs.html#storage">store secret access keys</a>.
+                  When you use a saved connection, macOS may ask for your
+                  login keychain password to access <code>com.bucketdock.app</code>.
                 </p>
-                <ul class="shot-list">
-                  <li>
-                    <strong>Always Allow</strong> is the smoothest option if you
-                    want saved connections to keep working without repeated
-                    prompts.
-                  </li>
-                </ul>
-                <p class="small-note">
-                  The password field is your Mac login password because the
-                  request targets your <code>login</code> keychain.
+                <p>
+                  Choose <strong>Allow</strong> for this request or
+                  <strong>Always Allow</strong> to let BucketDock read the
+                  item again without asking. Choose <strong>Deny</strong>
+                  if you didn’t expect the request.
                 </p>
               </div>
             </article>
@@ -364,86 +306,41 @@ open /Applications/BucketDock.app</code></pre>
         </div>
       </section>
 
-      <section>
-        <div class="container prose">
-          <h2>Release notes</h2>
-          <p>
-            See the
-            <a
-              href="https://github.com/bucketdock/bucketdock/releases"
-              target="_blank"
-              rel="noopener"
-              >GitHub releases page</a
-            >
-            for the full changelog. Releases are managed with Release Please, so
-            each version page lists the commits that landed.
-          </p>
-        </div>
+      <section class="container prose">
+        <h2 id="updates">How to update BucketDock</h2>
+        <p>
+          Choose <strong>BucketDock &gt; Check for Updates</strong>.
+          If a new version is available, click <strong>Download Update</strong>
+          to open the matching disk image in your browser. Finish any
+          transfers and quit BucketDock. Open the disk image, drag the new
+          app into Applications, and choose <strong>Replace</strong>.
+        </p>
+        <p>
+          See the <a href="https://github.com/bucketdock/bucketdock/releases">release notes</a>
+          for changes in each version and instructions for individual builds.
+        </p>
       </section>
     </main>
 
     <footer>
       <div class="container footer-inner">
-        <div class="brand">
-          <img
-            src="assets/logo.svg"
-            alt="BucketDock logo"
-            width="22"
-            height="22"
-          />
-          <span>BucketDock</span>
-        </div>
-        <div class="footer-links">
+        <a class="brand" href="/">
+          <img src="assets/logo.svg" alt="" width="22" height="22" />
+          BucketDock
+        </a>
+        <nav class="footer-links" aria-label="Footer">
           <a href="docs.html">Docs</a>
-          <a href="install.html">Install</a>
-          <a
-            href="https://github.com/bucketdock/bucketdock"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
-          <a
-            href="https://github.com/bucketdock/bucketdock/blob/main/LICENSE"
-            target="_blank"
-            rel="noopener"
-            >License</a
-          >
-        </div>
+          <a href="cloudflare-r2.html">Cloudflare R2 setup</a>
+          <a href="copy-between-buckets.html">Bucket transfers</a>
+          <a href="install.html">Download</a>
+          <a href="https://github.com/bucketdock/bucketdock">GitHub</a>
+        </nav>
       </div>
-      <div class="container" style="margin-top: 18px; color: var(--text-faint)">
-        © <span id="y"></span> BucketDock. Apache License 2.0.
+      <div class="container copyright">
+        © <span id="y"></span> BucketDock contributors.
+        <a href="https://github.com/bucketdock/bucketdock/blob/main/LICENSE">Apache License 2.0</a>
+        · <a href="https://github.com/bucketdock/bucketdock/blob/main/BRAND.md">Brand policy</a>
       </div>
     </footer>
-
-    <script>
-      document.getElementById("y").textContent = new Date().getFullYear();
-
-      (function () {
-        var btn = document.getElementById("nav-open");
-        var closeBtn = document.getElementById("nav-close");
-        var overlay = document.getElementById("nav-overlay");
-        function openMenu() {
-          overlay.classList.add("is-open");
-          btn.setAttribute("aria-expanded", "true");
-          document.body.style.overflow = "hidden";
-          closeBtn.focus();
-        }
-        function closeMenu() {
-          overlay.classList.remove("is-open");
-          btn.setAttribute("aria-expanded", "false");
-          document.body.style.overflow = "";
-          btn.focus();
-        }
-        btn.addEventListener("click", openMenu);
-        closeBtn.addEventListener("click", closeMenu);
-        overlay.addEventListener("click", function (e) {
-          if (e.target === overlay) closeMenu();
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && overlay.classList.contains("is-open"))
-            closeMenu();
-        });
-      })();
-    </script>
   </body>
 </html>

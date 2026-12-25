@@ -1,0 +1,23 @@
+# BucketDock
+
+> BucketDock is a free, open-source S3 client for macOS. It connects directly to Amazon S3, Cloudflare R2, Hetzner Object Storage, and other S3-compatible services.
+
+BucketDock runs on Apple silicon and Intel Macs. It uses the storage provider’s access keys and requires no BucketDock account. Secret access keys are stored in the macOS Keychain. Copies between buckets use temporary storage on the Mac.
+
+## Product and installation
+
+- [BucketDock features, supported services, and frequently asked questions](https://bucketdock.com/)
+- [Download the developer preview, choose a Mac installer, and handle first-launch prompts](https://bucketdock.com/install.html)
+- [Latest macOS releases and downloads](https://github.com/bucketdock/bucketdock/releases/latest)
+
+## Guides
+
+- [Set up storage connections, transfer files, edit metadata, and use keyboard shortcuts](https://bucketdock.com/docs.html)
+- [Connect Cloudflare R2 and troubleshoot account endpoints and bucket permissions](https://bucketdock.com/cloudflare-r2.html)
+- [Copy or move files between S3 buckets, including from Amazon S3 to Cloudflare R2](https://bucketdock.com/copy-between-buckets.html)
+
+## Project
+
+- [Source code](https://github.com/bucketdock/bucketdock)
+- [Apache License 2.0](https://github.com/bucketdock/bucketdock/blob/main/LICENSE)
+- [Brand policy](https://github.com/bucketdock/bucketdock/blob/main/BRAND.md)
