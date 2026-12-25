@@ -4,15 +4,15 @@
     <loc>https://bucketdock.com/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/docs.html</loc>
+    <loc>https://bucketdock.com/docs/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/install.html</loc>
+    <loc>https://bucketdock.com/install/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/cloudflare-r2.html</loc>
+    <loc>https://bucketdock.com/cloudflare-r2/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/copy-between-buckets.html</loc>
+    <loc>https://bucketdock.com/copy-between-buckets/</loc>
   </url>
 </urlset>

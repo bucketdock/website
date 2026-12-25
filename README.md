@@ -15,9 +15,10 @@ Open [the local site](http://127.0.0.1:8000/). Press Ctrl+C to stop the server.
 
 ## Updating the site
 
+- Give each page its own directory and link to it with a trailing slash, like `/docs/`. The old page files redirect links from earlier releases.
 - When adding a page, link to it from the relevant guide and include its canonical URL in [sitemap.xml](sitemap.xml) and [llms.txt](llms.txt).
 - Keep page titles, descriptions, social previews, and structured data consistent with the visible content.
-- When editing the [homepage FAQ](index.html#faq), update the matching answers in the page’s JSON-LD.
+- When editing the [homepage FAQ](https://bucketdock.com/#faq), update the matching answers in the page’s JSON-LD.
 
 ## Deployment
 

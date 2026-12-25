@@ -7,14 +7,14 @@ BucketDock runs on Apple silicon and Intel Macs. It uses the storage provider’
 ## Product and installation
 
 - [BucketDock features, supported services, and frequently asked questions](https://bucketdock.com/)
-- [Download the developer preview, choose a Mac installer, and handle first-launch prompts](https://bucketdock.com/install.html)
+- [Download the developer preview, choose a Mac installer, and handle first-launch prompts](https://bucketdock.com/install/)
 - [Latest macOS releases and downloads](https://github.com/bucketdock/bucketdock/releases/latest)
 
 ## Guides
 
-- [Set up storage connections, transfer files, edit metadata, and use keyboard shortcuts](https://bucketdock.com/docs.html)
-- [Connect Cloudflare R2 and troubleshoot account endpoints and bucket permissions](https://bucketdock.com/cloudflare-r2.html)
-- [Copy or move files between S3 buckets, including from Amazon S3 to Cloudflare R2](https://bucketdock.com/copy-between-buckets.html)
+- [Set up storage connections, transfer files, edit metadata, and use keyboard shortcuts](https://bucketdock.com/docs/)
+- [Connect Cloudflare R2 and troubleshoot account endpoints and bucket permissions](https://bucketdock.com/cloudflare-r2/)
+- [Copy or move files between S3 buckets, including from Amazon S3 to Cloudflare R2](https://bucketdock.com/copy-between-buckets/)
 
 ## Project
 
