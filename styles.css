@@ -255,11 +255,13 @@ strong {
 }
 
 #features,
+#compare,
 #faq {
   padding-block: clamp(56px, 7vw, 96px);
 }
 
 .transfer,
+#compare,
 #faq {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -275,7 +277,8 @@ strong {
   margin-bottom: 20px;
 }
 
-.transfer a {
+.transfer a,
+#compare a {
   font-weight: 550;
 }
 
@@ -307,10 +310,16 @@ strong {
   margin-top: 28px;
 }
 
-.features p:last-child {
+.features p:last-child,
+#compare p:last-child {
   margin-bottom: 0;
 }
 
+#compare p {
+  margin: 4px 0 24px;
+}
+
+#compare,
 #faq {
   border-top: 1px solid var(--border);
 }
@@ -655,6 +664,7 @@ footer {
   }
   .transfer,
   .features,
+  #compare,
   #faq {
     grid-template-columns: 1fr;
     gap: 28px;

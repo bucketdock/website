@@ -21,6 +21,12 @@ BucketDock runs on Apple silicon and Intel Macs. It uses the storage provider’
 - [Connect Cloudflare R2 and troubleshoot account endpoints and bucket permissions](https://bucketdock.com/cloudflare-r2/)
 - [Copy or move files between S3 buckets, resolve naming conflicts, and recover interrupted moves](https://bucketdock.com/copy-between-buckets/)
 
+## S3 clients for Mac
+
+- [BucketDock vs Cyberduck for AWS sign-in, R2 setup, and recursive search](https://bucketdock.com/bucketdock-vs-cyberduck/)
+- [BucketDock vs ForkLift 4 for copying and synchronizing folders](https://bucketdock.com/bucketdock-vs-forklift/)
+- [BucketDock vs Mountain Duck for Finder access and offline work](https://bucketdock.com/bucketdock-vs-mountain-duck/)
+
 ## Project
 
 - [Source code](https://github.com/bucketdock/bucketdock)
