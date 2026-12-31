@@ -15,7 +15,7 @@ Open [the local site](http://127.0.0.1:8000/). Press Ctrl+C to stop the server.
 
 ## Updating the site
 
-- Give each page its own directory and link to it with a trailing slash, like `/docs/`. Use `/docs/<topic>/` for new documentation.
+- Give each page its own directory and link to it with a trailing slash, like `/docs/`. Use `/docs/<topic>/` for new documentation and `/compare/<client>/` for comparisons.
 - Preserve the old links in `docs.html` and the redirect pages. The IDs on the documentation index links let older bookmarks open the right guide.
 - When adding a page, link to it from the relevant guide and include its canonical URL in [sitemap.xml](sitemap.xml) and [llms.txt](llms.txt).
 - Add `rel="nofollow"` to links that leave bucketdock.com, including links to the project's GitHub repository. Leave internal links unchanged.

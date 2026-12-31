@@ -58,12 +58,15 @@
     <loc>https://bucketdock.com/docs/limitations/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/bucketdock-vs-cyberduck/</loc>
+    <loc>https://bucketdock.com/compare/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/bucketdock-vs-forklift/</loc>
+    <loc>https://bucketdock.com/compare/cyberduck/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/bucketdock-vs-mountain-duck/</loc>
+    <loc>https://bucketdock.com/compare/forklift/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/compare/mountain-duck/</loc>
   </url>
 </urlset>
