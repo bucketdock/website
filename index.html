@@ -95,7 +95,7 @@
                 "name": "Is BucketDock free to use?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. BucketDock is free to download, and the source code is available under the Apache License 2.0. Your storage provider may charge for storage, requests, and data transfers."
+                  "text": "Yes. BucketDock is free and open source under the Apache License 2.0. Your provider may charge for storage, requests, and data transfers."
                 }
               },
               {
@@ -103,15 +103,15 @@
                 "name": "Do I need a BucketDock account?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. BucketDock connects directly to your storage provider from your Mac. Use the access key ID and secret access key from your provider to add a connection."
+                  "text": "No. Your Mac connects directly to your storage provider. Add a connection with the access keys you already use. If you have several accounts, you can switch between them in the sidebar."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Which storage providers does BucketDock support?",
+                "name": "Which storage providers can I use?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "BucketDock has built-in settings for Amazon S3, Cloudflare R2, and Hetzner Object Storage. Use the S3-Compatible option for services such as MinIO and Backblaze B2."
+                  "text": "BucketDock has settings for Amazon S3, Cloudflare R2, and Hetzner Object Storage. For MinIO, Backblaze B2, or another compatible service, choose S3-Compatible."
                 }
               },
               {
@@ -119,15 +119,31 @@
                 "name": "Does searching a bucket download my files?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. BucketDock matches file names and paths without reading file contents. Your provider may charge for listing objects and reading metadata."
+                  "text": "No. BucketDock searches filenames and paths on your Mac. Your provider may charge for listing objects and reading metadata."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can I copy files from Amazon S3 to Cloudflare R2?",
+                "name": "Can someone open a file if I send them its S3 URI?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Select the files or folders in your S3 bucket, choose Copy to, and pick your R2 bucket. BucketDock transfers the files through your Mac and keeps the originals in S3."
+                  "text": "Only if they already have access. An S3 URI tells them which bucket and file to open. BucketDock’s Open in browser command creates a presigned URL. Anyone with that link can read the file for up to five minutes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do files pass through my Mac when I copy them to R2?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. When you copy from Amazon S3 to Cloudflare R2, BucketDock uses temporary disk space on your Mac for up to four files at a time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if only a few uploads fail?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Retry failed in the transfer queue. Files that finished uploading stay in place."
                 }
               },
               {
@@ -135,7 +151,7 @@
                 "name": "Where does BucketDock store my access keys?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "BucketDock saves secret access keys in the macOS Keychain. It stores access key IDs and other connection settings in a local file on your Mac."
+                  "text": "Your secret access keys go in the macOS Keychain. BucketDock saves access key IDs and other connection settings in a local file on your Mac."
                 }
               },
               {
@@ -143,7 +159,7 @@
                 "name": "Which Macs can run BucketDock?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "BucketDock is available for macOS on Apple silicon and Intel Macs. The download guide shows which disk image to choose for your Mac."
+                  "text": "BucketDock runs on Apple silicon and Intel Macs. Check About This Mac to see which disk image to download."
                 }
               }
             ]
@@ -229,17 +245,16 @@
           <div>
             <h2>Copy files between buckets</h2>
             <p>
-              Select a folder, choose <strong>Copy to</strong>, and pick a
-              destination bucket. You can copy between accounts or across
-              storage providers.
+              Right-click the <code>photos</code> folder in your S3 bucket,
+              choose <strong>Copy to</strong>, and pick the <code>archive</code>
+              folder in Cloudflare R2. The originals stay in S3.
             </p>
             <p>
-              BucketDock keeps the originals in place and verifies each
-              copy’s size, supported headers, and custom metadata. If a
-              name is taken, choose <strong>Keep both</strong> or
-              <strong>Skip</strong>.
+              If <code>archive/photos/</code> already exists, choose
+              <strong>Keep both</strong> for a numbered copy.
+              <strong>Skip</strong> leaves the whole folder out of the transfer.
             </p>
-            <a href="/copy-between-buckets/">How to copy a folder from S3 to R2 <span aria-hidden="true">→</span></a>
+            <a href="/copy-between-buckets/">How the transfer works <span aria-hidden="true">→</span></a>
           </div>
           <a class="copy-preview" href="/assets/bucketdock-files-copy-screenshot.png">
             <img
@@ -254,53 +269,46 @@
 
         <div class="features">
           <div>
-            <h3>Search across folders</h3>
+            <h2>Search across folders</h2>
             <p>
-              In version 0.1.21 or later, type a name or path in
-              <strong>Filter</strong> and press <kbd>Return</kbd> to
-              <a href="/docs/#search">search a bucket or folder</a>,
-              including its subfolders.
+              Press <kbd>⌘F</kbd>, type <code>sunset</code>, and press
+              <kbd>Return</kbd>. In this bucket, that finds two photos,
+              one from 2024 and one from 2025.
+            </p>
+            <a class="search-preview" href="/assets/bucketdock-search-screenshot.png">
+              <img
+                src="/assets/bucketdock-search-screenshot.png"
+                alt="A search for sunset finds photos/2025/sunset.jpg and photos/2024/Sunset.jpg."
+                width="1560"
+                height="420"
+                loading="lazy"
+              />
+            </a>
+            <p>
+              For just the 2025 photo, <a href="/search-s3-bucket/">search
+              by path</a>. Type <code>2025/sun</code> and press <kbd>Return</kbd>.
+              Right-click the result to <a href="/s3-object-key/">copy its
+              object key or S3 URI</a>.
             </p>
           </div>
-          <div>
-            <h3>Preview files in place</h3>
+          <div class="file-actions">
+            <h2>File previews</h2>
             <p>
-              Double-click a file to <a href="/docs/#preview">preview
-              media, PDFs, or text</a>. Select a file and press
-              <kbd>⌘I</kbd> to see its <a href="/docs/#metadata">metadata</a>.
+              Double-click a photo to <a href="/docs/#preview">preview it</a>.
+              To check its size or content type, right-click the file
+              and choose <a href="/docs/#metadata">Get Info</a>.
             </p>
-          </div>
-          <div>
-            <h3>Upload and download folders</h3>
+            <h2>Uploads and downloads</h2>
             <p>
-              Drag files into a bucket or choose <strong>Upload Folder</strong>.
-              BucketDock splits large uploads into parts and keeps your folder
-              structure when you <a href="/docs/#transfers">download files</a>.
+              Drag files into a bucket or <a href="/docs/#transfers">upload
+              a folder</a>. After a download, click the magnifying glass in
+              Transfers to <a href="/docs/#finder">reveal the file in Finder</a>.
             </p>
-          </div>
-          <div>
-            <h3>Switch accounts in the sidebar</h3>
+            <h2>Before you delete a folder</h2>
             <p>
-              Save a connection for each account and
-              <a href="/docs/#test">test access to named buckets</a>.
-              BucketDock stores secret access keys in the
-              <a href="/docs/#storage">macOS Keychain</a>.
-            </p>
-          </div>
-          <div>
-            <h3>Manage a batch of transfers</h3>
-            <p>
-              BucketDock runs up to four transfers at once. Use the
-              <a href="/docs/#queue">transfer queue</a> to cancel a batch
-              or retry failed uploads, downloads, and copies.
-            </p>
-          </div>
-          <div>
-            <h3>Review files before deleting</h3>
-            <p>
-              Check the <a href="/docs/#delete">list of objects</a>,
-              their paths, and the total size before you confirm. Selecting
-              a folder includes everything inside it.
+              The <a href="/docs/#delete">confirmation window</a> lists
+              every file in the folder, even the ones you haven’t loaded.
+              Check the paths and total size before you delete anything.
             </p>
           </div>
         </div>
@@ -312,61 +320,77 @@
           <details open>
             <summary>Is BucketDock free to use?</summary>
             <p>
-              Yes. BucketDock is free to download, and the source code is available
-              under the Apache License 2.0. Your storage provider may charge for
-              storage, requests, and data transfers.
+              Yes. BucketDock is free and open source under the Apache License 2.0.
+              Your provider may charge for storage, requests, and data transfers.
             </p>
           </details>
           <details>
             <summary>Do I need a BucketDock account?</summary>
             <p>
-              No. BucketDock connects directly to your storage provider from your
-              Mac. Use the access key ID and secret access key from your provider
-              to <a href="/docs/#add-connection">add a connection</a>.
+              No. Your Mac connects directly to your storage provider.
+              <a href="/docs/#add-connection">Add a connection</a> with the
+              access keys you already use. If you have several accounts,
+              you can switch between them in the sidebar.
             </p>
           </details>
           <details>
-            <summary>Which storage providers does BucketDock support?</summary>
+            <summary>Which storage providers can I use?</summary>
             <p>
-              BucketDock has built-in settings for
-              <a href="/docs/#amazon-s3">Amazon S3</a>,
+              BucketDock has settings for <a href="/docs/#amazon-s3">Amazon S3</a>,
               <a href="/cloudflare-r2/">Cloudflare R2</a>, and
-              <a href="/docs/#hetzner">Hetzner Object Storage</a>. Use the
-              <a href="/docs/#s3-compatible">S3-Compatible option</a>
-              for services such as MinIO and Backblaze B2.
+              <a href="/docs/#hetzner">Hetzner Object Storage</a>. For MinIO,
+              Backblaze B2, or another compatible service, choose
+              <a href="/docs/#s3-compatible">S3-Compatible</a>.
             </p>
           </details>
           <details>
             <summary>Does searching a bucket download my files?</summary>
             <p>
-              No. BucketDock <a href="/docs/#search">matches file names and
-              paths</a> without reading file contents. Your provider may
-              charge for listing objects and reading metadata.
+              No. BucketDock <a href="/search-s3-bucket/">searches filenames and paths</a>
+              on your Mac. Your provider may charge for listing objects and
+              reading metadata.
             </p>
           </details>
           <details>
-            <summary>Can I copy files from Amazon S3 to Cloudflare R2?</summary>
+            <summary>Can someone open a file if I send them its S3 URI?</summary>
             <p>
-              Yes. Select the files or folders in your S3 bucket, choose
-              <strong>Copy to</strong>, and pick your R2 bucket. BucketDock
-              <a href="/copy-between-buckets/">transfers the files through
-              your Mac</a> and keeps the originals in S3.
+              Only if they already have access. An
+              <a href="/s3-object-key/">S3 URI</a> tells them which bucket and
+              file to open. BucketDock’s <strong>Open in browser</strong> command
+              creates a <a href="/s3-object-key/#presigned-url">presigned URL</a>.
+              Anyone with that link can read the file for up to five minutes.
+            </p>
+          </details>
+          <details>
+            <summary>Do files pass through my Mac when I copy them to R2?</summary>
+            <p>
+              Yes. When you <a href="/copy-between-buckets/">copy from Amazon S3
+              to Cloudflare R2</a>, BucketDock uses temporary disk space on
+              your Mac for up to four files at a time.
+            </p>
+          </details>
+          <details>
+            <summary>What if only a few uploads fail?</summary>
+            <p>
+              Choose <strong>Retry failed</strong> in the
+              <a href="/docs/#queue">transfer queue</a>. Files that finished
+              uploading stay in place.
             </p>
           </details>
           <details>
             <summary>Where does BucketDock store my access keys?</summary>
             <p>
-              BucketDock saves secret access keys in the macOS Keychain. It stores
-              access key IDs and other <a href="/docs/#storage">connection
+              Your secret access keys go in the macOS Keychain. BucketDock
+              saves access key IDs and other <a href="/docs/#storage">connection
               settings</a> in a local file on your Mac.
             </p>
           </details>
           <details>
             <summary>Which Macs can run BucketDock?</summary>
             <p>
-              BucketDock is available for macOS on Apple silicon and Intel Macs.
-              The <a href="/install/#downloads">download guide</a> shows which
-              disk image to choose for your Mac.
+              BucketDock runs on Apple silicon and Intel Macs.
+              Check <strong>About This Mac</strong> to see
+              <a href="/install/#downloads">which disk image to download</a>.
             </p>
           </details>
         </div>
