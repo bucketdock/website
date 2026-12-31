@@ -133,32 +133,31 @@
         </nav>
         <h1>Connect Cloudflare R2 to BucketDock on macOS</h1>
         <p class="lead">
-          To browse a Cloudflare R2 bucket on your Mac, choose
-          <strong>Cloudflare R2</strong> in BucketDock and enter your account ID.
-          BucketDock sets the region to <code>auto</code>. If your key is limited
-          to specific buckets, enter their names in <strong>Buckets</strong>.
+          You’ll need your Cloudflare account ID and a pair of S3
+          credentials from an R2 API token. If the token only covers
+          certain buckets, enter their names in <strong>Buckets</strong>
+          when you connect.
         </p>
 
         <h2 id="credentials">Get your R2 access keys</h2>
         <p>
-          You’ll need an R2 bucket and a pair of S3 credentials. In the
-          Cloudflare dashboard, follow
-          <a href="https://developers.cloudflare.com/r2/api/tokens/">Cloudflare’s
-          R2 token instructions</a> to create a key for the buckets you plan to use.
-          Choose read access for browsing and downloading, or read and write
-          access if you also need to upload files.
+          In the Cloudflare dashboard,
+          <a href="https://developers.cloudflare.com/r2/api/tokens/">create an
+          R2 API token</a> for the buckets you plan to use.
+          Choose <strong>Object Read only</strong> for browsing and downloading
+          or <strong>Object Read &amp; Write</strong> if you also need to upload files.
         </p>
         <p>
           Save the <strong>Access Key ID</strong> and
-          <strong>Secret Access Key</strong> when Cloudflare displays them.
-          You can only see the secret once. Keep your Cloudflare account ID
-          handy for the endpoint.
+          <strong>Secret Access Key</strong> together. Cloudflare shows
+          the secret only once.
         </p>
 
         <h2 id="settings">Set up the R2 connection</h2>
         <p>
-          Open <a href="/install/">BucketDock for macOS</a>, click
-          <strong>+</strong> in the sidebar, and name the connection.
+          Open <a href="/install/">BucketDock for macOS</a>. Click
+          <strong>Add Connection</strong> on the welcome screen or
+          <strong>+</strong> in the sidebar. Give the connection a name.
           For a bucket called <code>media-assets</code>, use these settings.
         </p>
         <table>
@@ -179,41 +178,43 @@
           </tbody>
         </table>
         <p>
-          BucketDock fills in the endpoint when you enter the account ID.
-          Keep the URL as shown, ending in <code>.com</code>. Enter the
-          bucket name separately in <strong>Buckets</strong>.
-          For several buckets, enter a list such as
-          <code>media-assets, project-backups</code>.
+          BucketDock fills in the endpoint when you enter the account ID
+          and sets the region to <code>auto</code>. Leave the bucket name
+          out of the URL. You can list several names in <strong>Buckets</strong>,
+          for example <code>media-assets, project-backups</code>.
         </p>
         <p>
-          If the bucket has a jurisdiction restriction, paste the full
-          endpoint for that jurisdiction. For example, an EU bucket uses
+          For EU or FedRAMP buckets, paste the full endpoint for that
+          jurisdiction. An EU bucket uses
           <code>https://&lt;ACCOUNT_ID&gt;.<wbr>eu.r2.<wbr>cloudflarestorage.com</code>.
-          Create a separate connection for each endpoint.
+          Create a separate connection for each endpoint. BucketDock’s
+          Cloudflare R2 form doesn’t accept the <code>.us.r2.cloudflarestorage.com</code>
+          endpoint yet.
         </p>
         <p>
-          Click <strong>Test</strong>. BucketDock checks whether your key
-          can list objects in each named bucket and shows any failures.
-          Check the names and permissions, then click <strong>Add</strong>
-          and open a bucket in the sidebar.
+          Click <strong>Test</strong> to check that your key can list
+          objects in each named bucket. Once the test passes, click
+          <strong>Add</strong> and select the new connection in the sidebar.
+          If it lists just one bucket, BucketDock opens it for you.
+          Otherwise, choose a bucket.
         </p>
 
         <h2 id="troubleshooting">Troubleshoot an R2 connection</h2>
-        <h3 id="access-denied">Why do I see <code>AccessDenied</code>?</h3>
+        <h3 id="access-denied">Access denied (<code>AccessDenied</code>)</h3>
         <p>
           Your key may have access to a bucket without permission to list
           every bucket in the account. Enter the exact name in
           <strong>Buckets</strong> so BucketDock skips the account-wide
-          <code>ListBuckets</code> request. If access still fails, check
-          that the token can read objects in that bucket.
+          <code>ListBuckets</code> request. If the test still fails, check
+          that the token can list objects in that bucket.
         </p>
-        <h3 id="signature">How do I fix <code>SignatureDoesNotMatch</code>?</h3>
+        <h3 id="signature">Signature mismatch (<code>SignatureDoesNotMatch</code>)</h3>
         <p>
-          Check the account ID and endpoint and remove any bucket name from
-          the URL. If the region isn’t <code>auto</code>, check that you
-          selected <strong>Cloudflare R2</strong>. Re-enter the access
-          key ID and matching secret access key from the same R2 token.
-          Check both fields for stray spaces.
+          Check the account ID and jurisdiction in the HTTPS endpoint.
+          Leave the bucket name out of the URL. If the region isn’t
+          <code>auto</code>, check that you selected <strong>Cloudflare R2</strong>.
+          Paste the access key ID and secret from the same token, leaving
+          out any extra spaces.
         </p>
         <h3 id="saved-connection">Why does the test pass only when I type the secret?</h3>
         <p>
@@ -229,10 +230,17 @@
           permission, review the <a href="/install/#keychain">Keychain prompt</a>.
         </p>
 
-        <h2>Work with your R2 bucket</h2>
+        <h2>Find a file in R2</h2>
         <p>
-          You can now <a href="/docs/#transfers">upload a folder from your Mac</a>
-          or <a href="/copy-between-buckets/">copy files from Amazon S3 to R2</a>.
+          Open your bucket, press <kbd>⌘F</kbd>, and type part of a filename.
+          Press <kbd>Return</kbd> to <a href="/search-s3-bucket/">search
+          all folders</a>. Right-click a match to
+          <a href="/s3-object-key/">copy its object key or S3 URI</a>.
+        </p>
+        <p>
+          If the bucket is empty, you can <a href="/docs/#transfers">upload
+          a folder from your Mac</a> or <a href="/copy-between-buckets/">copy
+          files from Amazon S3</a>.
         </p>
       </article>
     </main>

@@ -107,6 +107,7 @@
         <a href="#object-key">Object keys and S3 URIs</a>
         <a href="#preview">Preview files</a>
         <a href="#transfers">Upload and download</a>
+        <a href="#finder">Reveal in Finder</a>
         <a href="#queue">Transfer queue</a>
         <a href="#copy">Copy and move</a>
         <a href="#delete">Delete objects</a>
@@ -119,10 +120,9 @@
       <article class="prose">
         <h1>BucketDock documentation</h1>
         <p class="lead">
-          BucketDock is an open-source S3 client for macOS. Connect your Mac
-          directly to your storage provider, then browse buckets,
-          <a href="#search">search across folders</a>, and transfer files
-          using your existing access keys.
+          To open your first bucket, you’ll need an access key ID and
+          secret access key from your storage provider. If your key only
+          works with certain buckets, have their names handy too.
         </p>
 
         <h2 id="install">Install BucketDock</h2>
@@ -136,7 +136,8 @@
         <h2 id="add-connection">Add a storage connection</h2>
         <ol>
           <li>
-            Click <strong>+</strong> in the sidebar or choose
+            Click <strong>Add Connection</strong> on the welcome screen.
+            You can also click <strong>+</strong> in the sidebar or choose
             <strong>File &gt; New Connection</strong>.
           </li>
           <li>
@@ -165,6 +166,10 @@
           <strong>Edit</strong>. Change the endpoint or region, then click
           <strong>Test</strong> to try the new settings before saving.
           Leave <strong>Secret Access Key</strong> blank to use the saved secret.
+        </p>
+        <p>
+          You can test a connection during a transfer. To save changes,
+          finish or cancel any transfers using that connection first.
         </p>
         <p>
           If you entered bucket names, BucketDock tries to list objects in
@@ -210,8 +215,9 @@
         <h2 id="browse">Browse and filter large buckets</h2>
         <p>
           Select a bucket in the sidebar. BucketDock displays S3 prefixes as
-          folders. Expand a folder with the arrow beside its name, or open it
-          and use the path at the bottom of the window to go back up a level.
+          folders. Click the arrow beside a folder to expand it in place.
+          Double-click to open it. Use the path at the bottom of the window
+          to go back up a level.
         </p>
         <ul>
           <li>
@@ -236,9 +242,11 @@
           </li>
         </ul>
         <p>
-          To work with several items, check their boxes and use
-          <strong>More actions</strong> (…) in the toolbar. Right-clicking
-          a row clears the selection and opens a menu for that item alone.
+          To work with several items, check their boxes and open
+          <strong>More actions</strong> (…). In BucketDock 0.1.22, that’s
+          where you’ll find <strong>Download</strong>, <strong>Copy to</strong>,
+          and <strong>Move to</strong>. Right-clicking a row clears the
+          selection and opens a menu for that item alone.
         </p>
 
         <h2 id="search">Search a bucket and its subfolders</h2>
@@ -290,10 +298,22 @@
         </p>
         <p>
           Select files or folders and choose <strong>Download</strong>.
-          For one file, choose a name and location in the Save dialog.
-          For a folder or multiple files, choose a destination folder.
-          BucketDock keeps the folder structure, skips empty folders, and
-          adds a number to new copies if local files already exist.
+          For one file, use the Save dialog to choose a name and location.
+          If you pick an existing file, macOS asks before replacing it.
+        </p>
+        <p>
+          For a folder or several files, choose a destination folder.
+          BucketDock keeps the folder structure and skips empty folders.
+          If a name is taken, it adds a number to the new copy and leaves
+          the existing file alone.
+        </p>
+
+        <h3 id="finder">Reveal in Finder</h3>
+        <p>
+          In <strong>Transfers</strong>, click the magnifying glass next to
+          a completed download. Finder selects the file you just saved,
+          even if BucketDock added a number to its name. You can also hover
+          over the filename to see the full path.
         </p>
 
         <h3 id="queue">Manage the transfer queue</h3>
@@ -389,7 +409,7 @@
             <tr><td>⌘A</td><td>Select loaded items or matching files in the list</td></tr>
             <tr><td>⌘I</td><td>Show Get Info for one file</td></tr>
             <tr><td>Return</td><td>Search from the filter field or open the selected folder in the list</td></tr>
-            <tr><td>Esc</td><td>Close search and restore the previous filter</td></tr>
+            <tr><td>Esc</td><td>Close a preview or exit search from the search field</td></tr>
             <tr><td>Delete</td><td>Review the selection before deleting it</td></tr>
           </tbody>
         </table>
@@ -423,6 +443,11 @@
           <code>~/Library/Application Support/BucketDock/connections.json</code>.
           This file contains no secret access keys.
         </p>
+        <p>
+          If you see <strong>Couldn’t load connections</strong>, check that
+          <code>connections.json</code> is readable and contains valid JSON.
+          Then quit and reopen BucketDock.
+        </p>
 
         <h2 id="build-from-source">Build BucketDock from source</h2>
         <p>
@@ -442,8 +467,7 @@ pnpm tauri build</code></pre>
 
         <h2 id="not-yet">Developer preview limitations</h2>
         <p>
-          The preview does not support object tags, bucket policy inspection,
-          or revealing downloaded files in Finder.
+          The preview does not support object tags or bucket policy inspection.
         </p>
       </article>
     </main>

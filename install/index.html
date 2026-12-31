@@ -116,8 +116,8 @@
         <h2 id="downloads">Which disk image do I need?</h2>
         <p>
           Choose <strong>About This Mac</strong> from the Apple menu.
-          Match the chip or processor to a filename under <strong>Assets</strong>
-          on the release page.
+          Look for the line labeled <strong>Chip</strong> or
+          <strong>Processor</strong>.
         </p>
         <table>
           <thead>
@@ -138,32 +138,24 @@
           </tbody>
         </table>
         <p>
-          If the latest release only lists source code, look for the
-          newest release with a matching <code>.dmg</code>.
-          <a href="https://github.com/bucketdock/bucketdock/releases/tag/v0.1.20">Version
-          0.1.20</a> has installers for both Apple silicon and Intel Macs.
-        </p>
-        <p>
-          <a href="/docs/#search">Recursive search</a> requires version
-          0.1.21 or later. If a disk image for that version isn’t available,
-          you can <a href="/docs/#build-from-source">build BucketDock from source</a>.
+          On GitHub, look for the newest release with a matching
+          <code>.dmg</code> under <strong>Assets</strong>.
         </p>
 
         <h2 id="install">Install BucketDock on your Mac</h2>
         <ol>
           <li>
-            Open <strong>Assets</strong> on the
-            <a href="https://github.com/bucketdock/bucketdock/releases">GitHub releases page</a>
-            and download the <code>.dmg</code> for your Mac.
+            Download the disk image for your Mac from
+            <a href="https://github.com/bucketdock/bucketdock/releases">GitHub Releases</a>.
           </li>
           <li>
             Open the disk image and drag <strong>BucketDock</strong> into
             <strong>Applications</strong>.
           </li>
           <li>
-            Open BucketDock from Applications. Click <strong>+</strong>
-            in the sidebar to <a href="/docs/#add-connection">connect
-            your first bucket</a>.
+            Open BucketDock from Applications. Click <strong>Add Connection</strong>
+            on the welcome screen or <strong>+</strong> in the sidebar to
+            <a href="/docs/#add-connection">connect your first bucket</a>.
           </li>
         </ol>
 
@@ -261,8 +253,11 @@ open /Applications/BucketDock.app</code></pre>
           version and <a href="#downloads">check for a disk image</a> later.
         </p>
         <p>
-          See the <a href="https://github.com/bucketdock/bucketdock/releases">release notes</a>
-          for changes in each version and instructions for individual builds.
+          You’ll need version 0.1.21 or later for
+          <a href="/search-s3-bucket/">recursive search</a>. With
+          <a href="https://github.com/bucketdock/bucketdock/releases/tag/v0.1.22">0.1.22</a>
+          or later, you can also <a href="/s3-object-key/">copy object keys
+          and S3 URIs</a> or <a href="/docs/#finder">reveal a download in Finder</a>.
         </p>
       </article>
     </main>
