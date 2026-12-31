@@ -6,7 +6,8 @@ BucketDock runs on Apple silicon and Intel Macs. It uses the storage provider’
 
 ## Product and installation
 
-- [BucketDock features, supported services, and frequently asked questions](https://bucketdock.com/)
+- [BucketDock for macOS](https://bucketdock.com/)
+- [S3 browsing, previews, transfers, and metadata features](https://bucketdock.com/features/)
 - [Download the developer preview, choose a Mac installer, and handle first-launch prompts](https://bucketdock.com/install/)
 - [macOS releases and downloads](https://github.com/bucketdock/bucketdock/releases)
 

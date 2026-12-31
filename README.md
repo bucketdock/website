@@ -21,7 +21,7 @@ Open [the local site](http://127.0.0.1:8000/). Press Ctrl+C to stop the server.
 - Add `rel="nofollow"` to links that leave bucketdock.com, including links to the project's GitHub repository. Leave internal links unchanged.
 - Keep page titles, descriptions, social previews, and structured data consistent with the visible content.
 - When a layout change needs new CSS, bump the version in `/styles.css?v=3` on all pages so returning visitors get the matching styles.
-- When editing the [homepage FAQ](https://bucketdock.com/#faq), update the matching answers in the page’s JSON-LD.
+- When editing the homepage FAQ, update the matching answers in the page’s JSON-LD.
 
 ## Deployment
 

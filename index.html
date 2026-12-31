@@ -168,6 +168,16 @@
       }
     </script>
     <link rel="stylesheet" href="/styles.css?v=3" />
+    <script>
+      // Older versions linked to these sections on the homepage.
+      function openLegacySection() {
+        if (location.hash === "#compare" || location.hash === "#features") {
+          location.replace("/" + location.hash.slice(1) + "/" + location.search);
+        }
+      }
+      openLegacySection();
+      window.addEventListener("hashchange", openLegacySection);
+    </script>
     <script src="/site.js" defer></script>
   </head>
   <body>
@@ -199,9 +209,8 @@
           </svg>
         </button>
         <nav class="nav-links" id="nav-links" aria-label="Main">
-          <a href="/#features">Features</a>
-          <a href="/#compare">Compare</a>
-          <a href="/#faq">FAQ</a>
+          <a href="/features/">Features</a>
+          <a href="/compare/">Compare</a>
           <a href="/docs/">Docs</a>
           <a href="https://github.com/bucketdock/bucketdock" rel="nofollow">GitHub <span aria-hidden="true">↗</span></a>
           <a href="/install/">Download</a>
@@ -247,7 +256,7 @@
             <h2>Copy files between buckets</h2>
             <p>
               Right-click the <code>photos</code> folder in your S3 bucket,
-              choose <strong>Copy to</strong>, and pick the <code>archive</code>
+              choose <a href="/copy-between-buckets/">Copy to</a>, and pick the <code>archive</code>
               folder in Cloudflare R2. The originals stay in S3.
             </p>
             <p>
@@ -255,7 +264,7 @@
               <strong>Keep both</strong> for a numbered copy.
               <strong>Skip</strong> leaves the whole folder out of the transfer.
             </p>
-            <a href="/copy-between-buckets/">How the transfer works <span aria-hidden="true">→</span></a>
+            <a href="/features/">See all features <span aria-hidden="true">→</span></a>
           </div>
           <a class="copy-preview" href="/assets/bucketdock-files-copy-screenshot.png">
             <img
@@ -266,52 +275,6 @@
               loading="lazy"
             />
           </a>
-        </div>
-
-        <div class="features">
-          <div>
-            <h2>Search across folders</h2>
-            <p>
-              Press <kbd>⌘F</kbd>, type <code>sunset</code>, and press
-              <kbd>Return</kbd>. In this bucket, that finds two photos,
-              one from 2024 and one from 2025.
-            </p>
-            <a class="search-preview" href="/assets/bucketdock-search-screenshot.png">
-              <img
-                src="/assets/bucketdock-search-screenshot.png"
-                alt="A search for sunset finds photos/2025/sunset.jpg and photos/2024/Sunset.jpg."
-                width="1560"
-                height="420"
-                loading="lazy"
-              />
-            </a>
-            <p>
-              For just the 2025 photo, <a href="/search-s3-bucket/">search
-              by path</a>. Type <code>2025/sun</code> and press <kbd>Return</kbd>.
-              Right-click the result to <a href="/s3-object-key/">copy its
-              object key or S3 URI</a>.
-            </p>
-          </div>
-          <div class="file-actions">
-            <h2>File previews</h2>
-            <p>
-              Double-click a photo to <a href="/docs/preview/">preview it</a>.
-              To check its size or content type, right-click the file
-              and choose <a href="/docs/metadata/">Get Info</a>.
-            </p>
-            <h2>Uploads and downloads</h2>
-            <p>
-              Drag files into a bucket or <a href="/docs/transfers/">upload
-              a folder</a>. After a download, click the magnifying glass in
-              Transfers to <a href="/docs/finder/">reveal the file in Finder</a>.
-            </p>
-            <h2>Before you delete a folder</h2>
-            <p>
-              The <a href="/docs/delete/">confirmation window</a> lists
-              every file in the folder, even the ones you haven’t loaded.
-              Check the paths and total size before you delete anything.
-            </p>
-          </div>
         </div>
       </section>
 
