@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search an S3 Bucket on macOS | BucketDock</title>
+    <meta
+      name="description"
+      content="Search an S3 bucket by filename or path on macOS. Find files in unopened folders and pick up where you left off in a large bucket."
+    />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta name="theme-color" content="#0e0f12" />
+    <link rel="canonical" href="https://bucketdock.com/search-s3-bucket/" />
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/icon-512.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="BucketDock" />
+    <meta property="og:title" content="Search an S3 Bucket on macOS | BucketDock" />
+    <meta
+      property="og:description"
+      content="Search an S3 bucket by filename or path on macOS. Find files in unopened folders and pick up where you left off in a large bucket."
+    />
+    <meta property="og:url" content="https://bucketdock.com/search-s3-bucket/" />
+    <meta property="og:image" content="https://bucketdock.com/assets/bucketdock-search-screenshot.png" />
+    <meta property="og:image:width" content="1560" />
+    <meta property="og:image:height" content="420" />
+    <meta property="og:image:alt" content="Searching for sunset finds photos/2025/sunset.jpg and photos/2024/Sunset.jpg among 2,842 objects." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Search an S3 Bucket on macOS | BucketDock" />
+    <meta
+      name="twitter:description"
+      content="Search an S3 bucket by filename or path on macOS. Find files in unopened folders and pick up where you left off in a large bucket."
+    />
+    <meta name="twitter:image" content="https://bucketdock.com/assets/bucketdock-search-screenshot.png" />
+    <meta name="twitter:image:alt" content="Searching for sunset finds photos/2025/sunset.jpg and photos/2024/Sunset.jpg among 2,842 objects." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "@id": "https://bucketdock.com/search-s3-bucket/",
+        "url": "https://bucketdock.com/search-s3-bucket/",
+        "name": "Search an S3 Bucket on macOS | BucketDock",
+        "headline": "How to search an S3 bucket on a Mac",
+        "description": "Search an S3 bucket by filename or path on macOS. Find files in unopened folders and pick up where you left off in a large bucket.",
+        "image": "https://bucketdock.com/assets/bucketdock-search-screenshot.png",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://bucketdock.com/#website"
+        },
+        "about": {
+          "@id": "https://bucketdock.com/#app"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "url": "https://bucketdock.com/search-s3-bucket/",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://bucketdock.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Docs",
+                "item": "https://bucketdock.com/docs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Bucket search",
+                "item": "https://bucketdock.com/search-s3-bucket/"
+              }
+            ]
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/site.js" defer></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo.svg" alt="" width="28" height="28" />
+          BucketDock
+        </a>
+        <button
+          class="nav-menu-btn"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <line x1="2" y1="5" x2="16" y2="5" />
+            <line x1="2" y1="9" x2="16" y2="9" />
+            <line x1="2" y1="13" x2="16" y2="13" />
+          </svg>
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/docs/">Docs</a>
+          <a href="https://github.com/bucketdock/bucketdock">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="/install/">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <article class="container prose">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span>
+          <a href="/docs/">Docs</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">Bucket search</span>
+        </nav>
+        <h1>How to search an S3 bucket on a Mac</h1>
+        <p class="lead">
+          Start at the root of the bucket in BucketDock. Press <kbd>⌘F</kbd>,
+          type part of a filename or path, then press <kbd>Return</kbd> to
+          search all folders.
+        </p>
+        <figure>
+          <a class="search-preview" href="/assets/bucketdock-search-screenshot.png">
+            <img
+              src="/assets/bucketdock-search-screenshot.png"
+              alt="Searching for sunset finds photos/2025/sunset.jpg and photos/2024/Sunset.jpg among 2,842 objects."
+              width="1560"
+              height="420"
+            />
+          </a>
+          <figcaption>
+            Search ignores case, so <code>sunset</code> finds both files.
+            Enter <code>2025/sun</code> to match just the 2025 photo.
+          </figcaption>
+        </figure>
+
+        <h2 id="filter">Filter the list or search the bucket</h2>
+        <p>
+          As you type, <strong>Filter</strong> narrows the rows you’ve
+          already loaded. Press <kbd>Return</kbd> or click <strong>Search</strong>
+          to include files in folders you haven’t opened. If you change
+          the search text, press <kbd>Return</kbd> again for new results.
+        </p>
+        <p>
+          BucketDock checks names and paths on your Mac without downloading
+          the files. Your provider may charge for listing objects and
+          reading metadata.
+        </p>
+
+        <h2 id="scope">Search inside a folder</h2>
+        <p>
+          Double-click a folder to start your search there. The arrow
+          beside it just expands the list. You can check the current path
+          at the bottom of the window.
+        </p>
+        <p>
+          Leave out the part of the path you’ve already opened. Here’s how
+          to find <code>photos/2025/sunset.jpg</code> from three places.
+        </p>
+        <table>
+          <thead>
+            <tr><th scope="col">Start here</th><th scope="col">Type in Filter</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bucket root</th><td><code>photos/2025/sun</code></td></tr>
+            <tr><th scope="row"><code>photos/</code></th><td><code>2025/sun</code></td></tr>
+            <tr><th scope="row"><code>photos/2025/</code></th><td><code>sun</code></td></tr>
+          </tbody>
+        </table>
+        <p>
+          To find JPEGs, try <code>.jpg</code> or <code>.jpeg</code>.
+          A search for <code>*.jpg</code> only matches paths that contain
+          the asterisk too.
+        </p>
+
+        <h2 id="continue">Why does search say “No matches yet”?</h2>
+        <p>
+          The scan paused before it found a match. Choose
+          <strong>Search more</strong> to keep going. If you see
+          <strong>No matching files</strong>, the scan has finished.
+          Try a shorter search or go back to the bucket root.
+        </p>
+        <p>
+          In a large bucket, watch the counts beside the search field.
+          BucketDock checks up to ten pages at a time. If it finds 1,000
+          new matches sooner, it finishes that page and pauses.
+        </p>
+        <ul>
+          <li>
+            <strong>Cancel</strong> keeps results from completed pages.
+            <strong>Resume</strong> continues from there.
+          </li>
+          <li>If a page fails to load, choose <strong>Retry</strong> to pick up there.</li>
+          <li>
+            If a transfer changes the results, use <strong>Refresh</strong>
+            to restart the search.
+          </li>
+        </ul>
+
+        <h2 id="results">Open a result’s folder or copy its path</h2>
+        <p>
+          Right-click a match and choose <strong>Open containing folder</strong>.
+          This clears the filter. To get back to the list as you left it,
+          choose <strong>Close search</strong> instead.
+        </p>
+        <p>
+          You can also <a href="/s3-object-key/">copy the object key or S3 URI</a>
+          right from the results. The key includes the full path from the
+          bucket root, even if you searched inside a folder.
+        </p>
+        <p>
+          If you’re <a href="/copy-between-buckets/">copying matches to
+          another bucket</a>, finish the search before you choose
+          <strong>Select All</strong>. Files that appear after you click
+          <strong>Search more</strong> stay unselected.
+        </p>
+        <p>
+          Recursive search requires <a href="/install/#updates">BucketDock
+          0.1.21 or later</a>. You can copy paths from results starting
+          with version 0.1.22.
+        </p>
+      </article>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo.svg" alt="" width="22" height="22" />
+          BucketDock
+        </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/docs/">Docs</a>
+          <a href="/cloudflare-r2/">Cloudflare R2 setup</a>
+          <a href="/copy-between-buckets/">Bucket transfers</a>
+          <a href="/install/">Download</a>
+          <a href="https://github.com/bucketdock/bucketdock">GitHub</a>
+        </nav>
+      </div>
+      <div class="container copyright">
+        © <span id="y"></span> BucketDock contributors.
+        <a href="https://github.com/bucketdock/bucketdock/blob/main/LICENSE">Apache License 2.0</a>
+        · <a href="https://github.com/bucketdock/bucketdock/blob/main/BRAND.md">Brand policy</a>
+      </div>
+    </footer>
+  </body>
+</html>

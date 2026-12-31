@@ -104,6 +104,7 @@
         <a href="#add-connection">Add a connection</a>
         <a href="#browse">Browse and filter</a>
         <a href="#search">Search a bucket</a>
+        <a href="#object-key">Object keys and S3 URIs</a>
         <a href="#preview">Preview files</a>
         <a href="#transfers">Upload and download</a>
         <a href="#queue">Transfer queue</a>
@@ -242,55 +243,25 @@
 
         <h2 id="search">Search a bucket and its subfolders</h2>
         <p>
-          In <a href="/install/#downloads">BucketDock 0.1.21 or later</a>,
-          recursive search matches file names and paths without downloading
-          file contents.
-        </p>
-        <ol>
-          <li>
-            Open the bucket root to search the whole bucket. Open a folder
-            first to limit the search to that folder and its subfolders.
-          </li>
-          <li>
-            Press <kbd>⌘F</kbd> to focus <strong>Filter</strong>. Type part
-            of a file name or relative path, then press <kbd>Return</kbd>
-            or click <strong>Search</strong> (the magnifying glass).
-          </li>
-          <li>
-            Press <kbd>Esc</kbd> to return to your filter and expanded folders.
-            To browse a result’s folder instead, right-click the file and
-            choose <strong>Open containing folder</strong>. This clears the filter.
-          </li>
-        </ol>
-        <figure>
-          <a class="search-preview" href="/assets/bucketdock-search-screenshot.png">
-            <img
-              src="/assets/bucketdock-search-screenshot.png"
-              alt="Searching for sunset finds photos/2025/sunset.jpg and photos/2024/Sunset.jpg among 2,842 objects."
-              width="1560"
-              height="420"
-              loading="lazy"
-            />
-          </a>
-          <figcaption>
-            Search ignores case, so <code>sunset</code> finds both files.
-            Enter <code>2025/sun</code> to match just the 2025 photo.
-          </figcaption>
-        </figure>
-        <h3>Continue a large search</h3>
-        <p>
-          The search bar shows how many objects BucketDock has scanned and
-          how many matched. BucketDock checks up to ten pages at a time.
-          If it finds 1,000 new matches sooner, it finishes that page and
-          pauses. Choose <strong>Search more</strong> to continue.
-          New results stay unselected.
+          Open the bucket or folder you want to search. Press <kbd>⌘F</kbd>
+          and type part of a filename or path. As you type, the list narrows
+          to matching rows. Press <kbd>Return</kbd> or click <strong>Search</strong>
+          to include files in unopened folders.
         </p>
         <p>
-          <strong>Cancel</strong> keeps results from completed pages.
-          <strong>Resume</strong> continues from there. If a page fails,
-          <strong>Retry</strong> requests that page again. If a transfer
-          changes the results, use <strong>Refresh</strong> to start over.
-          Your provider may charge for listing objects and reading metadata.
+          If the scan pauses, choose <strong>Search more</strong>.
+          <strong>Close search</strong> restores your filter and expanded
+          folders. The <a href="/search-s3-bucket/">search guide</a>
+          shows how to find a file using part of its path.
+        </p>
+
+        <h2 id="object-key">Copy an object key or S3 URI</h2>
+        <p>
+          Right-click a file, folder, or search result.
+          <strong>Copy Object Key</strong> puts the full path within the
+          bucket on your clipboard. <strong>Copy S3 URI</strong> includes
+          the bucket name too. <a href="/s3-object-key/">Compare the two
+          paths for the same file</a>.
         </p>
 
         <h2 id="preview">Preview files on your Mac</h2>
@@ -301,8 +272,9 @@
         </p>
         <p>
           For a larger file or the full PDF, choose <strong>Download</strong>
-          or <strong>Open in browser</strong> in the preview. Only the browser
-          option creates a temporary link. It expires after five minutes.
+          or <strong>Open in browser</strong> in the preview. The browser
+          option creates a <a href="/s3-object-key/#presigned-url">presigned
+          URL</a> that allows read access for up to five minutes.
         </p>
 
         <h2 id="transfers">Upload and download files and folders</h2>

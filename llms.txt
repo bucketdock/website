@@ -13,7 +13,8 @@ BucketDock runs on Apple silicon and Intel Macs. It uses the storage provider’
 ## Guides
 
 - [Set up and test storage connections, edit metadata, and use keyboard shortcuts](https://bucketdock.com/docs/)
-- [Search file names and paths across an S3 bucket or folder, cancel a search, and resume it in BucketDock 0.1.21 or later](https://bucketdock.com/docs/#search)
+- [Search an S3 bucket or folder by file name or relative path and resume large searches](https://bucketdock.com/search-s3-bucket/)
+- [Copy an object key or S3 URI and learn when a presigned URL grants temporary access](https://bucketdock.com/s3-object-key/)
 - [Preview text, PDFs, images, audio, and video or open a temporary browser link](https://bucketdock.com/docs/#preview)
 - [Upload and download folders, manage batches, and retry failed transfers](https://bucketdock.com/docs/#transfers)
 - [Connect Cloudflare R2 and troubleshoot account endpoints and bucket permissions](https://bucketdock.com/cloudflare-r2/)
