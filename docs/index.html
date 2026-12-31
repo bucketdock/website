@@ -6,7 +6,7 @@
     <title>BucketDock Docs | S3 Setup, Search and Transfers on macOS</title>
     <meta
       name="description"
-      content="Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata."
+      content="Connect storage, browse and search S3 buckets, preview files, manage transfers, and edit metadata on macOS. Find setup guides and keyboard shortcuts."
     />
     <meta name="robots" content="max-image-preview:large" />
     <meta name="theme-color" content="#0e0f12" />
@@ -16,12 +16,12 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/assets/icon-512.png" />
 
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BucketDock" />
     <meta property="og:title" content="BucketDock Docs | S3 Setup, Search and Transfers on macOS" />
     <meta
       property="og:description"
-      content="Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata."
+      content="Connect storage, browse and search S3 buckets, preview files, manage transfers, and edit metadata on macOS. Find setup guides and keyboard shortcuts."
     />
     <meta property="og:url" content="https://bucketdock.com/docs/" />
     <meta property="og:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
@@ -32,7 +32,7 @@
     <meta name="twitter:title" content="BucketDock Docs | S3 Setup, Search and Transfers on macOS" />
     <meta
       name="twitter:description"
-      content="Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata."
+      content="Connect storage, browse and search S3 buckets, preview files, manage transfers, and edit metadata on macOS. Find setup guides and keyboard shortcuts."
     />
     <meta name="twitter:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
     <meta name="twitter:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
@@ -40,12 +40,12 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "TechArticle",
+        "@type": "CollectionPage",
         "@id": "https://bucketdock.com/docs/",
         "url": "https://bucketdock.com/docs/",
         "name": "BucketDock Docs | S3 Setup, Search and Transfers on macOS",
         "headline": "BucketDock documentation",
-        "description": "Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata.",
+        "description": "Connect storage, browse and search S3 buckets, preview files, manage transfers, and edit metadata on macOS. Find setup guides and keyboard shortcuts.",
         "image": "https://bucketdock.com/assets/bucketdock-app-screenshot.png",
         "inLanguage": "en",
         "isPartOf": {
@@ -53,10 +53,27 @@
         },
         "about": {
           "@id": "https://bucketdock.com/#app"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://bucketdock.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Docs",
+              "item": "https://bucketdock.com/docs/"
+            }
+          ]
         }
       }
     </script>
-    <link rel="stylesheet" href="/styles.css?v=2" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
     <script src="/site.js" defer></script>
   </head>
   <body>
@@ -98,418 +115,80 @@
       </div>
     </header>
 
-    <main class="container docs-layout">
-      <header class="prose">
+    <main>
+      <div class="container directory">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">Docs</span>
+        </nav>
         <h1>BucketDock documentation</h1>
         <p class="lead">
-          To open your first bucket, you’ll need an access key ID and
-          secret access key from your storage provider. If your key only
-          works with certain buckets, have their names handy too.
-        </p>
-      </header>
-      <nav class="contents" aria-label="On this page">
-        <strong>On this page</strong>
-        <a href="#install">Install BucketDock</a>
-        <a href="#add-connection">Add a connection</a>
-        <a href="#browse">Browse and filter</a>
-        <a href="#search">Search a bucket</a>
-        <a href="#object-key">Object keys and S3 URIs</a>
-        <a href="#preview">Preview files</a>
-        <a href="#transfers">Upload and download</a>
-        <a href="#finder">Reveal in Finder</a>
-        <a href="#queue">Transfer queue</a>
-        <a href="#copy">Copy and move</a>
-        <a href="#delete">Delete objects</a>
-        <a href="#metadata">Edit metadata</a>
-        <a href="#shortcuts">Keyboard shortcuts</a>
-        <a href="#storage">Keychain and local data</a>
-        <a href="#build-from-source">Build from source</a>
-        <a href="#not-yet">Preview limitations</a>
-      </nav>
-      <article class="prose">
-        <h2 id="install">Install BucketDock</h2>
-        <p>
-          <a href="/install/">Download BucketDock for macOS</a>, open the
-          disk image, and drag the app into Applications. If macOS blocks
-          the developer preview, see the
-          <a href="/install/#macos-notice">first-launch guide</a>.
+          Start with a storage connection, or pick a task below.
+          These guides cover BucketDock 0.1.22 for macOS.
         </p>
 
-        <h2 id="add-connection">Add a storage connection</h2>
-        <ol>
-          <li>
-            Click <strong>Add Connection</strong> on the welcome screen.
-            You can also click <strong>+</strong> in the sidebar or choose
-            <strong>File &gt; New Connection</strong>.
-          </li>
-          <li>
-            Give the connection a name, such as <strong>Project backups</strong>.
-            Choose your provider and enter the settings below.
-          </li>
-          <li>
-            Enter the <strong>Access Key ID</strong> and
-            <strong>Secret Access Key</strong> from your storage provider.
-          </li>
-          <li>
-            If your key only has access to specific buckets, enter their exact
-            names in <strong>Buckets</strong>. Separate names with commas or
-            spaces. Leave this field blank to list all buckets when your key
-            allows it.
-          </li>
-          <li>
-            Click <strong>Test</strong>, then <strong>Add</strong>. Select the
-            connection in the sidebar and open a bucket to see its contents.
-          </li>
-        </ol>
-
-        <h3 id="test">Test a new or edited connection</h3>
-        <p>
-          Right-click a saved connection in the sidebar and choose
-          <strong>Edit</strong>. Change the endpoint or region, then click
-          <strong>Test</strong> to try the new settings before saving.
-          Leave <strong>Secret Access Key</strong> blank to use the saved secret.
-        </p>
-        <p>
-          You can test a connection during a transfer. To save changes,
-          finish or cancel any transfers using that connection first.
-        </p>
-        <p>
-          If you entered bucket names, BucketDock tries to list objects in
-          each one and shows which checks failed. With no names, it tries
-          to list the account’s buckets. A successful test confirms listing
-          access only. Uploads and deletions require separate permissions.
-        </p>
-
-        <h3 id="amazon-s3">Amazon S3</h3>
-        <p>
-          Choose <strong>AWS S3</strong> and enter your bucket’s AWS region,
-          such as <code>eu-central-1</code>. BucketDock uses the AWS endpoint
-          for that region. If you see <code>AccessDenied</code> when listing
-          buckets, try entering the bucket name in <strong>Buckets</strong>
-          and check that your key can list objects in that bucket.
-        </p>
-
-        <h3 id="cloudflare-r2">Cloudflare R2</h3>
-        <p>
-          Select <strong>Cloudflare R2</strong> and enter your Cloudflare
-          account ID. BucketDock sets <strong>Region</strong> to
-          <code>auto</code>. Enter bucket names separately from the account endpoint.
-          See the <a href="/cloudflare-r2/">Cloudflare R2 setup guide</a>
-          for a complete example and help with connection errors.
-        </p>
-
-        <h3 id="hetzner">Hetzner Object Storage</h3>
-        <p>
-          Select <strong>Hetzner Object Storage</strong> and enter the endpoint
-          for your bucket’s location. A bucket in Falkenstein, for example,
-          uses <code>https://fsn1.your-objectstorage.com</code>. BucketDock
-          handles the region setting for you.
-        </p>
-
-        <h3 id="s3-compatible">MinIO, Backblaze B2, and other S3-compatible services</h3>
-        <p>
-          Choose <strong>S3-Compatible</strong>. Enter the S3 endpoint and
-          region supplied by your provider. For a self-hosted service, these
-          might be <code>https://s3.example.com</code> and
-          <code>us-east-1</code>. Use the values for your server.
-        </p>
-
-        <h2 id="browse">Browse and filter large buckets</h2>
-        <p>
-          Select a bucket in the sidebar. BucketDock displays S3 prefixes as
-          folders. Click the arrow beside a folder to expand it in place.
-          Double-click to open it. Use the path at the bottom of the window
-          to go back up a level.
-        </p>
-        <ul>
-          <li>
-            Choose <strong>Load more</strong> for the next page. Each
-            expanded folder has its own pages.
-          </li>
-          <li>
-            Type in <strong>Filter</strong> to narrow the rows already
-            loaded. Click a column heading to sort those rows or drag its
-            edge to resize it.
-          </li>
-          <li>
-            <strong>Select All</strong> checks the loaded files and folders
-            at the current level. A checked folder includes all its contents.
-            While filtering or searching, <strong>Select All</strong> checks
-            only the matching files loaded so far.
-          </li>
-          <li>
-            Click the dash in the <strong>Size</strong> column to measure a
-            folder and all its subfolders. With the filter cleared, you can
-            also right-click the folder and choose <strong>Folder Size</strong>.
-          </li>
-        </ul>
-        <p>
-          To work with several items, check their boxes and open
-          <strong>More actions</strong> (…). In BucketDock 0.1.22, that’s
-          where you’ll find <strong>Download</strong>, <strong>Copy to</strong>,
-          and <strong>Move to</strong>. Right-clicking a row clears the
-          selection and opens a menu for that item alone.
-        </p>
-
-        <h2 id="search">Search a bucket and its subfolders</h2>
-        <p>
-          Open the bucket or folder you want to search. Press <kbd>⌘F</kbd>
-          and type part of a filename or path. As you type, the list narrows
-          to matching rows. Press <kbd>Return</kbd> or click <strong>Search</strong>
-          to include files in unopened folders.
-        </p>
-        <p>
-          If the scan pauses, choose <strong>Search more</strong>.
-          <strong>Close search</strong> restores your filter and expanded
-          folders. The <a href="/search-s3-bucket/">search guide</a>
-          shows how to find a file using part of its path.
-        </p>
-
-        <h2 id="object-key">Copy an object key or S3 URI</h2>
-        <p>
-          Right-click a file, folder, or search result.
-          <strong>Copy Object Key</strong> puts the full path within the
-          bucket on your clipboard. <strong>Copy S3 URI</strong> includes
-          the bucket name too. <a href="/s3-object-key/">Compare the two
-          paths for the same file</a>.
-        </p>
-
-        <h2 id="preview">Preview files on your Mac</h2>
-        <p>
-          Double-click a file to preview the first 4 MiB of text or a supported
-          image, audio file, video, or PDF up to 32 MiB. PDF previews show
-          the first page.
-        </p>
-        <p>
-          For a larger file or the full PDF, choose <strong>Download</strong>
-          or <strong>Open in browser</strong> in the preview. The browser
-          option creates a <a href="/s3-object-key/#presigned-url">presigned
-          URL</a> that allows read access for up to five minutes.
-        </p>
-
-        <h2 id="transfers">Upload and download files and folders</h2>
-        <p>
-          Open the destination folder and drag files into the window.
-          To upload a whole folder, choose <strong>File &gt; Upload Folder</strong>.
-          BucketDock skips symbolic links and empty folders.
-        </p>
-        <p>
-          BucketDock splits large uploads into parts based on file size.
-          If a file with the same name already exists, rename the new file
-          or choose another folder.
-        </p>
-        <p>
-          Select files or folders and choose <strong>Download</strong>.
-          For one file, use the Save dialog to choose a name and location.
-          If you pick an existing file, macOS asks before replacing it.
-        </p>
-        <p>
-          For a folder or several files, choose a destination folder.
-          BucketDock keeps the folder structure and skips empty folders.
-          If a name is taken, it adds a number to the new copy and leaves
-          the existing file alone.
-        </p>
-
-        <h3 id="finder">Reveal in Finder</h3>
-        <p>
-          In <strong>Transfers</strong>, click the magnifying glass next to
-          a completed download. Finder selects the file you just saved,
-          even if BucketDock added a number to its name. You can also hover
-          over the filename to see the full path.
-        </p>
-        <p>
-          Finder shows the local copy. To browse the bucket itself in
-          Finder, see <a href="/bucketdock-vs-mountain-duck/">how Mountain
-          Duck works with S3</a>.
-        </p>
-
-        <h3 id="queue">Manage the transfer queue</h3>
-        <p>
-          BucketDock runs up to four transfers at once and queues the rest.
-          In <strong>Transfers</strong>, cancel one transfer or choose
-          <strong>Cancel batch</strong> for the group. Your provider may
-          already have completed some requests.
-        </p>
-        <p>
-          Use <strong>Retry</strong> for a failed upload, download, or copy,
-          or <strong>Retry failed</strong> for a batch. If you changed a
-          connection’s settings, start a new transfer. For an interrupted
-          move, <a href="/copy-between-buckets/#retry">check both buckets
-          before retrying cleanup</a>. <strong>Clear finished</strong> removes
-          completed and canceled entries and keeps failures visible.
-        </p>
-
-        <h2 id="copy">Copy or move files between buckets</h2>
-        <p>
-          To copy a whole folder, clear the filter first. Check the files
-          or folders you want, then open <strong>More actions</strong> (…)
-          and choose <strong>Copy to</strong> or <strong>Move to</strong>.
-          Pick the destination connection, bucket, and folder. A copy leaves
-          the originals in place. A move removes them after BucketDock
-          verifies all the copies.
-        </p>
-        <p>
-          If a name is taken, <strong>Keep both</strong> adds a number to
-          the incoming name. <strong>Skip</strong> leaves the file or
-          folder at the source. The <a href="/copy-between-buckets/">S3 to
-          R2 example</a> shows where each file ends up.
-        </p>
-        <p>
-          To change a path within the same bucket, choose
-          <strong>Rename</strong> and enter a path relative to the item’s
-          parent folder, such as <code>archive/sunset.jpg</code>. Renaming a
-          folder copies its contents before deleting the originals. Each
-          object must be 5 GB or smaller.
-        </p>
-
-        <h2 id="delete">Review and delete objects</h2>
-        <p>
-          Select the items and press <kbd>Delete</kbd>. A selected folder
-          includes all its contents, even files on pages you haven’t loaded.
-          To delete only certain files, use <a href="#search">Search</a>
-          and select the individual matches.
-        </p>
-        <p>
-          Check the bucket, paths, object count, and total size before you
-          confirm. If deletion stops partway through, refresh the folder and
-          review the remaining objects before trying again.
-        </p>
-
-        <h2 id="metadata">View and edit object metadata</h2>
-        <p>
-          Right-click a file and choose <strong>Get Info</strong> to see its
-          key, size, modification date, ETag, headers, and custom metadata.
-          The <strong>Storage</strong> column in the file list shows the
-          storage class.
-        </p>
-        <p>
-          To change how browsers handle a file, right-click it and choose
-          <strong>Edit Headers</strong>.
-          For example, set <code>Content-Type</code> to <code>image/png</code>
-          for a PNG served as a generic download.
-        </p>
-        <p>
-          You can also edit <code>Cache-Control</code>,
-          <code>Content-Disposition</code>, <code>Content-Encoding</code>,
-          <code>Content-Language</code>, and custom metadata on objects
-          up to 5 GB. If the object changes while you edit it, reopen
-          <strong>Edit Headers</strong> to review the latest values.
-        </p>
-        <p>
-          The <strong>Type</strong> column reads <code>Content-Type</code>
-          as files come into view. It shows the file extension or a dash
-          while the type is unknown.
-        </p>
-
-        <h2 id="shortcuts">Keyboard shortcuts</h2>
-        <table>
-          <thead>
-            <tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>⌘N</td><td>Add a connection</td></tr>
-            <tr><td>⇧⌘N</td><td>Create a folder</td></tr>
-            <tr><td>⌘U</td><td>Upload files</td></tr>
-            <tr><td>⌘F</td><td>Focus the filter or search field</td></tr>
-            <tr><td>⌘R</td><td>Refresh the current list or restart a finished or paused search</td></tr>
-            <tr><td>⌘[</td><td>Go back</td></tr>
-            <tr><td>⌘]</td><td>Go forward</td></tr>
-            <tr><td>⌘A</td><td>Select loaded items or matching files in the list</td></tr>
-            <tr><td>⌘I</td><td>Show Get Info for one file</td></tr>
-            <tr><td>Return</td><td>Search from the filter field or open the selected folder in the list</td></tr>
-            <tr><td>Esc</td><td>Close a preview or exit search from the search field</td></tr>
-            <tr><td>Delete</td><td>Review the selection before deleting it</td></tr>
-          </tbody>
-        </table>
-
-        <h3 id="menu">Mac menus and updates</h3>
-        <p>
-          The <strong>File</strong> menu includes upload and folder actions.
-          Use <strong>Help</strong> to open the docs or
-          <a href="https://github.com/bucketdock/bucketdock/issues" rel="nofollow">report an issue</a>.
-          Choose <strong>BucketDock &gt; Check for Updates</strong> to
-          <a href="/install/#updates">check for a newer release</a>.
-        </p>
-
-        <h3 id="window">Can I close the window during a transfer?</h3>
-        <p>
-          Yes. The red close button hides the window while BucketDock keeps
-          running. Click the Dock icon to bring it back. Wait for transfers to
-          finish before you quit with <kbd>⌘Q</kbd>.
-        </p>
-
-        <h2 id="storage">Where does BucketDock store my credentials?</h2>
-        <p>
-          BucketDock stores secret access keys together in the macOS Keychain
-          under the service <code>com.bucketdock.app</code> and account
-          <code>bucketdock://secrets-v2</code>. Your Mac signs requests and
-          sends them directly to your storage provider.
-        </p>
-        <p>
-          BucketDock saves connection names, providers, access key IDs,
-          endpoints, regions, and bucket lists in
-          <code>~/Library/Application Support/BucketDock/connections.json</code>.
-          This file contains no secret access keys.
-        </p>
-        <p>
-          If you see <strong>Couldn’t load connections</strong>, check that
-          <code>connections.json</code> is readable and contains valid JSON.
-          Then quit and reopen BucketDock.
-        </p>
-
-        <h2 id="build-from-source">Build BucketDock from source</h2>
-        <p>
-          On your Mac, install Xcode or the Xcode Command Line Tools.
-          Check the <a href="https://github.com/bucketdock/bucketdock#prerequisites" rel="nofollow">build
-          prerequisites</a> for the Node.js, pnpm, and Rust versions.
-          Then run these commands in Terminal.
-        </p>
-        <pre><code>git clone https://github.com/<wbr>bucketdock/bucketdock.git</code>
-<code>cd bucketdock</code>
-<code>pnpm install --frozen-lockfile</code>
-<code>pnpm tauri build</code></pre>
-        <p>
-          The build places the app and disk image in
-          <code>src-tauri/target/release/bundle/</code>.
-        </p>
-
-        <h3 id="source-features">Changes since 0.1.22</h3>
-        <p>
-          If you build from the <a href="https://github.com/bucketdock/bucketdock/tree/main" rel="nofollow">main
-          branch</a>, you’ll see a few differences from the
-          <a href="https://github.com/bucketdock/bucketdock/releases/tag/v0.1.22" rel="nofollow">0.1.22 download</a>.
-        </p>
-        <ul>
-          <li>
-            Click a row to select it. Use <kbd>⌘</kbd>-click to toggle
-            individual rows or <kbd>Shift</kbd>-click to select a range.
-          </li>
-          <li>
-            Move through the list with <kbd>↑</kbd> and <kbd>↓</kbd>.
-            Hold <kbd>Shift</kbd> to adjust the selection. Press
-            <kbd>Space</kbd> to open or close a preview for one selected
-            file, or <kbd>Esc</kbd> in the list to clear the selection.
-          </li>
-          <li>
-            With items selected, use <strong>Download</strong> and
-            <strong>Copy to</strong> in the toolbar. In a narrow window,
-            look under <strong>More actions</strong> (…). As the file list
-            narrows, it hides <strong>Storage</strong>, then <strong>Type</strong>,
-            then <strong>Modified</strong>.
-          </li>
-          <li>
-            <a href="/copy-between-buckets/#review">Review the destination
-            paths</a> before copying or moving folders, multiple items, or
-            files with name conflicts.
-          </li>
-        </ul>
-
-        <h2 id="not-yet">Developer preview limitations</h2>
-        <p>
-          The preview does not support object tags or bucket policy inspection.
-        </p>
-      </article>
+        <div class="topics">
+          <section>
+            <h2>Getting started</h2>
+            <ul>
+              <li><a id="install" href="/install/">Install BucketDock on macOS</a></li>
+              <li><a id="add-connection" href="/docs/add-connection/">Add and test a connection</a></li>
+              <li><a id="cloudflare-r2" href="/cloudflare-r2/">Connect Cloudflare R2</a></li>
+              <li><a id="storage" href="/docs/storage/">Keychain and local settings</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Working with files</h2>
+            <ul>
+              <li><a id="browse" href="/docs/browse/">Browse and filter large buckets</a></li>
+              <li><a id="search" href="/search-s3-bucket/">Search a bucket and its subfolders</a></li>
+              <li><a id="object-key" href="/s3-object-key/">Copy an object key or S3 URI</a></li>
+              <li><a id="preview" href="/docs/preview/">Preview files</a></li>
+              <li><a id="metadata" href="/docs/metadata/">View and edit metadata</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Transfers and deletion</h2>
+            <ul>
+              <li><a id="transfers" href="/docs/transfers/">Upload and download files</a></li>
+              <li><a id="copy" href="/copy-between-buckets/">Copy and move between buckets</a></li>
+              <li><a id="finder" href="/docs/finder/">Reveal a download in Finder</a></li>
+              <li><a id="queue" href="/docs/queue/">Manage the transfer queue</a></li>
+              <li><a id="delete" href="/docs/delete/">Review and delete objects</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Reference</h2>
+            <ul>
+              <li><a id="shortcuts" href="/docs/shortcuts/">Keyboard shortcuts</a></li>
+              <li><a id="build-from-source" href="/docs/build-from-source/">Build from source</a></li>
+              <li><a id="not-yet" href="/docs/limitations/">Developer preview limitations</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
     </main>
+    <script>
+      // Resolve old bookmarks using the same links visitors see in the directory.
+      function openLegacyTopic() {
+        const aliases = {
+          test: "add-connection",
+          "amazon-s3": "add-connection",
+          hetzner: "add-connection",
+          "s3-compatible": "add-connection",
+          menu: "shortcuts",
+          window: "queue",
+          "source-features": "build-from-source"
+        };
+        const id = location.hash.slice(1);
+        const topic = document.getElementById(aliases[id] || id);
+        if (topic?.matches(".topics a")) {
+          location.replace(topic.pathname + location.search);
+        }
+      }
+      openLegacyTopic();
+      window.addEventListener("hashchange", openLegacyTopic);
+    </script>
 
     <footer>
       <div class="container footer-inner">

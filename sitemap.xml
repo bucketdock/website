@@ -4,13 +4,22 @@
     <loc>https://bucketdock.com/</loc>
   </url>
   <url>
-    <loc>https://bucketdock.com/docs/</loc>
-  </url>
-  <url>
     <loc>https://bucketdock.com/install/</loc>
   </url>
   <url>
+    <loc>https://bucketdock.com/docs/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/add-connection/</loc>
+  </url>
+  <url>
     <loc>https://bucketdock.com/cloudflare-r2/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/storage/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/browse/</loc>
   </url>
   <url>
     <loc>https://bucketdock.com/search-s3-bucket/</loc>
@@ -19,7 +28,34 @@
     <loc>https://bucketdock.com/s3-object-key/</loc>
   </url>
   <url>
+    <loc>https://bucketdock.com/docs/preview/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/metadata/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/transfers/</loc>
+  </url>
+  <url>
     <loc>https://bucketdock.com/copy-between-buckets/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/finder/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/queue/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/delete/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/shortcuts/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/build-from-source/</loc>
+  </url>
+  <url>
+    <loc>https://bucketdock.com/docs/limitations/</loc>
   </url>
   <url>
     <loc>https://bucketdock.com/bucketdock-vs-cyberduck/</loc>

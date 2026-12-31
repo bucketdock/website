@@ -65,7 +65,7 @@
             "installUrl": "https://bucketdock.com/install/",
             "downloadUrl": "https://github.com/bucketdock/bucketdock/releases",
             "softwareHelp": {
-              "@type": "TechArticle",
+              "@type": "CollectionPage",
               "@id": "https://bucketdock.com/docs/",
               "name": "BucketDock documentation",
               "url": "https://bucketdock.com/docs/"
@@ -167,7 +167,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/styles.css?v=2" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
     <script src="/site.js" defer></script>
   </head>
   <body>
@@ -295,19 +295,19 @@
           <div class="file-actions">
             <h2>File previews</h2>
             <p>
-              Double-click a photo to <a href="/docs/#preview">preview it</a>.
+              Double-click a photo to <a href="/docs/preview/">preview it</a>.
               To check its size or content type, right-click the file
-              and choose <a href="/docs/#metadata">Get Info</a>.
+              and choose <a href="/docs/metadata/">Get Info</a>.
             </p>
             <h2>Uploads and downloads</h2>
             <p>
-              Drag files into a bucket or <a href="/docs/#transfers">upload
+              Drag files into a bucket or <a href="/docs/transfers/">upload
               a folder</a>. After a download, click the magnifying glass in
-              Transfers to <a href="/docs/#finder">reveal the file in Finder</a>.
+              Transfers to <a href="/docs/finder/">reveal the file in Finder</a>.
             </p>
             <h2>Before you delete a folder</h2>
             <p>
-              The <a href="/docs/#delete">confirmation window</a> lists
+              The <a href="/docs/delete/">confirmation window</a> lists
               every file in the folder, even the ones you haven’t loaded.
               Check the paths and total size before you delete anything.
             </p>
@@ -341,7 +341,7 @@
             <summary>Do I need a BucketDock account?</summary>
             <p>
               No. Your Mac connects directly to your storage provider.
-              <a href="/docs/#add-connection">Add a connection</a> with the
+              <a href="/docs/add-connection/">Add a connection</a> with the
               access keys you already use. If you have several accounts,
               you can switch between them in the sidebar.
             </p>
@@ -349,11 +349,11 @@
           <details>
             <summary>Which storage providers can I use?</summary>
             <p>
-              BucketDock has settings for <a href="/docs/#amazon-s3">Amazon S3</a>,
+              BucketDock has settings for <a href="/docs/add-connection/">Amazon S3</a>,
               <a href="/cloudflare-r2/">Cloudflare R2</a>, and
-              <a href="/docs/#hetzner">Hetzner Object Storage</a>. For MinIO,
+              <a href="/docs/add-connection/">Hetzner Object Storage</a>. For MinIO,
               Backblaze B2, or another compatible service, choose
-              <a href="/docs/#s3-compatible">S3-Compatible</a>.
+              <a href="/docs/add-connection/">S3-Compatible</a>.
             </p>
           </details>
           <details>
@@ -370,7 +370,7 @@
               Only if they already have access. An
               <a href="/s3-object-key/">S3 URI</a> tells them which bucket and
               file to open. BucketDock’s <strong>Open in browser</strong> command
-              creates a <a href="/s3-object-key/#presigned-url">presigned URL</a>.
+              creates a <a href="/s3-object-key/">presigned URL</a>.
               Anyone with that link can read the file for up to five minutes.
             </p>
           </details>
@@ -386,7 +386,7 @@
             <summary>What if only a few uploads fail?</summary>
             <p>
               Choose <strong>Retry failed</strong> in the
-              <a href="/docs/#queue">transfer queue</a>. Files that finished
+              <a href="/docs/queue/">transfer queue</a>. Files that finished
               uploading stay in place.
             </p>
           </details>
@@ -394,7 +394,7 @@
             <summary>Where does BucketDock store my access keys?</summary>
             <p>
               Your secret access keys go in the macOS Keychain. BucketDock
-              saves access key IDs and other <a href="/docs/#storage">connection
+              saves access key IDs and other <a href="/docs/storage/">connection
               settings</a> in a local file on your Mac.
             </p>
           </details>
@@ -403,7 +403,7 @@
             <p>
               BucketDock runs on Apple silicon and Intel Macs.
               Check <strong>About This Mac</strong> to see
-              <a href="/install/#downloads">which disk image to download</a>.
+              <a href="/install/">which disk image to download</a>.
             </p>
           </details>
         </div>

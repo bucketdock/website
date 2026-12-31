@@ -83,7 +83,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="/styles.css?v=2" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
     <script src="/site.js" defer></script>
   </head>
   <body>
@@ -118,7 +118,7 @@
           <a href="/#features">Features</a>
           <a href="/#compare">Compare</a>
           <a href="/#faq">FAQ</a>
-          <a href="/docs/">Docs</a>
+          <a href="/docs/" aria-current="true">Docs</a>
           <a href="https://github.com/bucketdock/bucketdock" rel="nofollow">GitHub <span aria-hidden="true">↗</span></a>
           <a href="/install/">Download</a>
         </nav>
@@ -136,7 +136,7 @@
         <p class="lead">
           An object key is the full path to a file inside a bucket.
           An S3 URI includes the bucket name as well. Neither grants access.
-          A <a href="#presigned-url">presigned URL</a> authorizes a specific
+          A presigned URL authorizes a specific
           action for a limited time. BucketDock uses one to open a private
           file in your browser.
         </p>
@@ -168,7 +168,7 @@
 
         <h2 id="copy">Copy a path in BucketDock</h2>
         <p>
-          In <a href="/install/#updates">BucketDock 0.1.22 or later</a>,
+          In <a href="/install/">BucketDock 0.1.22 or later</a>,
           right-click a file, folder, or <a href="/search-s3-bucket/">search
           result</a> and choose <strong>Copy Object Key</strong> or
           <strong>Copy S3 URI</strong>. Both put text on your clipboard.
@@ -195,7 +195,7 @@
         <h2 id="presigned-url">Open a private file in the browser</h2>
         <p>
           Double-click the file and choose <strong>Open in browser</strong>
-          in the <a href="/docs/#preview">preview</a>. BucketDock uses
+          in the <a href="/docs/preview/">preview</a>. BucketDock uses
           your read permission to create a
           <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html" rel="nofollow">presigned
           URL</a> for reading that file. The link is valid for up to five minutes.

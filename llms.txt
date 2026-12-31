@@ -12,14 +12,23 @@ BucketDock runs on Apple silicon and Intel Macs. It uses the storage provider’
 
 ## Guides
 
-- [Set up and test storage connections, edit metadata, and use keyboard shortcuts](https://bucketdock.com/docs/)
-- [Search an S3 bucket or folder by file name or relative path and resume large searches](https://bucketdock.com/search-s3-bucket/)
-- [Copy an object key or S3 URI and learn when a presigned URL grants temporary access](https://bucketdock.com/s3-object-key/)
-- [Preview text, PDFs, images, audio, and video or open a temporary browser link](https://bucketdock.com/docs/#preview)
-- [Upload and download folders, manage batches, and retry failed transfers](https://bucketdock.com/docs/#transfers)
-- [Reveal a completed download in Finder](https://bucketdock.com/docs/#finder)
-- [Connect Cloudflare R2 and troubleshoot account endpoints and bucket permissions](https://bucketdock.com/cloudflare-r2/)
-- [Copy or move files between S3 buckets, resolve naming conflicts, and recover interrupted moves](https://bucketdock.com/copy-between-buckets/)
+- [BucketDock documentation](https://bucketdock.com/docs/)
+- [Add and test a connection](https://bucketdock.com/docs/add-connection/)
+- [Connect Cloudflare R2](https://bucketdock.com/cloudflare-r2/)
+- [Keychain and local settings](https://bucketdock.com/docs/storage/)
+- [Browse and filter large buckets](https://bucketdock.com/docs/browse/)
+- [Search a bucket and its subfolders](https://bucketdock.com/search-s3-bucket/)
+- [Copy an object key or S3 URI](https://bucketdock.com/s3-object-key/)
+- [Preview files](https://bucketdock.com/docs/preview/)
+- [View and edit metadata](https://bucketdock.com/docs/metadata/)
+- [Upload and download files](https://bucketdock.com/docs/transfers/)
+- [Copy and move between buckets](https://bucketdock.com/copy-between-buckets/)
+- [Reveal a download in Finder](https://bucketdock.com/docs/finder/)
+- [Manage the transfer queue](https://bucketdock.com/docs/queue/)
+- [Review and delete objects](https://bucketdock.com/docs/delete/)
+- [Keyboard shortcuts](https://bucketdock.com/docs/shortcuts/)
+- [Build from source](https://bucketdock.com/docs/build-from-source/)
+- [Developer preview limitations](https://bucketdock.com/docs/limitations/)
 
 ## S3 clients for Mac
 

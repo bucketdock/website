@@ -83,7 +83,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="/styles.css?v=2" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
     <script src="/site.js" defer></script>
   </head>
   <body>
@@ -118,7 +118,7 @@
           <a href="/#features">Features</a>
           <a href="/#compare">Compare</a>
           <a href="/#faq">FAQ</a>
-          <a href="/docs/">Docs</a>
+          <a href="/docs/" aria-current="true">Docs</a>
           <a href="https://github.com/bucketdock/bucketdock" rel="nofollow">GitHub <span aria-hidden="true">↗</span></a>
           <a href="/install/">Download</a>
         </nav>
@@ -142,7 +142,7 @@
 
         <h2 id="before-copying">Permissions and disk space</h2>
         <p>
-          <a href="/docs/#add-connection">Connect each account</a> you’ll use.
+          <a href="/docs/add-connection/">Connect each account</a> you’ll use.
           You need permission to list and read files in both buckets and
           write to the destination. For a move, you also need permission
           to delete the originals.
@@ -158,7 +158,7 @@
         <h2 id="s3-to-r2">Copy a folder from Amazon S3 to Cloudflare R2</h2>
         <ol>
           <li>
-            Open your <a href="/docs/#amazon-s3">Amazon S3 connection</a>
+            Open your <a href="/docs/add-connection/">Amazon S3 connection</a>
             and select the source bucket. If you’ve filtered the list,
             clear the filter first.
           </li>
@@ -177,9 +177,9 @@
           </li>
           <li>
             Check <strong>Final path</strong>, then click <strong>Copy</strong>.
-            If the folder already exists, <a href="#conflicts">choose how
-            to handle the duplicate</a>. Follow the progress in
-            <a href="/docs/#queue">Transfers</a>.
+            If the folder already exists, choose how
+            to handle the duplicate. Follow the progress in
+            <a href="/docs/queue/">Transfers</a>.
           </li>
         </ol>
         <figure>
@@ -229,7 +229,7 @@
 
         <p>
           If you want to update the same files on each run, compare
-          <a href="/bucketdock-vs-forklift/#sync">copying a folder in
+          <a href="/bucketdock-vs-forklift/">copying a folder in
           BucketDock with syncing it in ForkLift</a>.
         </p>
 
@@ -237,7 +237,7 @@
         <p>
           In version 0.1.22, choosing <strong>Keep both</strong> or
           <strong>Skip</strong> can start the transfer immediately.
-          If you <a href="/docs/#source-features">build from the main branch</a>,
+          If you <a href="/docs/build-from-source/">build from the main branch</a>,
           you’ll see <strong>Review copy</strong> or <strong>Review move</strong>
           for folders and multiple items. You can also review the final
           path after resolving a name conflict for a single file.
@@ -254,7 +254,7 @@
         <p>
           BucketDock verifies the size, supported headers, and custom metadata
           of each copy. Refresh the destination bucket with <kbd>⌘R</kbd>
-          and use <a href="/docs/#metadata">Get Info</a> to inspect values
+          and use <a href="/docs/metadata/">Get Info</a> to inspect values
           such as <code>Content-Type</code> and <code>Cache-Control</code>.
           To check the exact bucket and path, right-click the destination
           file and <a href="/s3-object-key/">copy its S3 URI</a>.
@@ -270,6 +270,15 @@
           Use <strong>Copy to</strong> if you want to inspect the destination
           before you remove anything from the source. Avoid adding files to a
           folder while it’s being moved.
+        </p>
+
+        <h2 id="rename">Rename a file or folder in the same bucket</h2>
+        <p>
+          To change a path within the same bucket, choose
+          <strong>Rename</strong> and enter a path relative to the item’s
+          parent folder, such as <code>archive/sunset.jpg</code>. Renaming a
+          folder copies its contents before deleting the originals. Each
+          object must be 5 GB or smaller.
         </p>
 
         <h2 id="retry">Recover from an interrupted transfer</h2>
