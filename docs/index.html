@@ -334,17 +334,18 @@
 
         <h2 id="copy">Copy or move files between buckets</h2>
         <p>
-          Select files or folders and choose <strong>Copy to</strong> to keep
-          the originals or <strong>Move to</strong> to remove them after
-          copying. Pick the destination connection, bucket, and folder, then
-          confirm the transfer.
+          To copy a whole folder, clear the filter first. Check the files
+          or folders you want, then open <strong>More actions</strong> (…)
+          and choose <strong>Copy to</strong> or <strong>Move to</strong>.
+          Pick the destination connection, bucket, and folder. A copy leaves
+          the originals in place. A move removes them after BucketDock
+          verifies all the copies.
         </p>
         <p>
           If a name is taken, <strong>Keep both</strong> adds a number to
-          the incoming name. <strong>Skip</strong> leaves the conflicting
-          file or entire folder at the source. See
-          <a href="/copy-between-buckets/">how to copy a folder from
-          Amazon S3 to Cloudflare R2</a> and how BucketDock verifies a move.
+          the incoming name. <strong>Skip</strong> leaves the file or
+          folder at the source. The <a href="/copy-between-buckets/">S3 to
+          R2 example</a> shows where each file ends up.
         </p>
         <p>
           To change a path within the same bucket, choose
@@ -451,9 +452,9 @@
 
         <h2 id="build-from-source">Build BucketDock from source</h2>
         <p>
-          On macOS, install the versions of Node.js, pnpm, Rust, and the
-          Tauri tools listed in the
-          <a href="https://github.com/bucketdock/bucketdock#prerequisites">build prerequisites</a>.
+          On your Mac, install Xcode or the Xcode Command Line Tools.
+          Check the <a href="https://github.com/bucketdock/bucketdock#prerequisites">build
+          prerequisites</a> for the Node.js, pnpm, and Rust versions.
           Then run these commands in Terminal.
         </p>
         <pre><code>git clone https://github.com/bucketdock/bucketdock.git
@@ -464,6 +465,37 @@ pnpm tauri build</code></pre>
           The build places the app and disk image in
           <code>src-tauri/target/release/bundle/</code>.
         </p>
+
+        <h3 id="source-features">Changes since 0.1.22</h3>
+        <p>
+          If you build from the <a href="https://github.com/bucketdock/bucketdock/tree/main">main
+          branch</a>, you’ll see a few differences from the
+          <a href="https://github.com/bucketdock/bucketdock/releases/tag/v0.1.22">0.1.22 download</a>.
+        </p>
+        <ul>
+          <li>
+            Click a row to select it. Use <kbd>⌘</kbd>-click to toggle
+            individual rows or <kbd>Shift</kbd>-click to select a range.
+          </li>
+          <li>
+            Move through the list with <kbd>↑</kbd> and <kbd>↓</kbd>.
+            Hold <kbd>Shift</kbd> to adjust the selection. Press
+            <kbd>Space</kbd> to open or close a preview for one selected
+            file, or <kbd>Esc</kbd> in the list to clear the selection.
+          </li>
+          <li>
+            With items selected, use <strong>Download</strong> and
+            <strong>Copy to</strong> in the toolbar. In a narrow window,
+            look under <strong>More actions</strong> (…). As the file list
+            narrows, it hides <strong>Storage</strong>, then <strong>Type</strong>,
+            then <strong>Modified</strong>.
+          </li>
+          <li>
+            <a href="/copy-between-buckets/#review">Review the destination
+            paths</a> before copying or moving folders, multiple items, or
+            files with name conflicts.
+          </li>
+        </ul>
 
         <h2 id="not-yet">Developer preview limitations</h2>
         <p>
