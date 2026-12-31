@@ -6,7 +6,7 @@
     <title>BucketDock | Open-Source S3 Client for macOS</title>
     <meta
       name="description"
-      content="Browse Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Preview files, upload folders, and copy data between providers with BucketDock."
+      content="Search Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Find files across folders, preview media, and copy data between providers with BucketDock."
     />
     <meta name="robots" content="max-image-preview:large" />
     <meta name="theme-color" content="#0e0f12" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="BucketDock | Open-Source S3 Client for macOS" />
     <meta
       property="og:description"
-      content="Browse Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Preview files, upload folders, and copy data between providers with BucketDock."
+      content="Search Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Find files across folders, preview media, and copy data between providers with BucketDock."
     />
     <meta property="og:url" content="https://bucketdock.com/" />
     <meta property="og:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
@@ -32,7 +32,7 @@
     <meta name="twitter:title" content="BucketDock | Open-Source S3 Client for macOS" />
     <meta
       name="twitter:description"
-      content="Browse Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Preview files, upload folders, and copy data between providers with BucketDock."
+      content="Search Amazon S3, Cloudflare R2, and Hetzner buckets on your Mac. Find files across folders, preview media, and copy data between providers with BucketDock."
     />
     <meta name="twitter:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
     <meta name="twitter:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
@@ -56,14 +56,14 @@
             "@id": "https://bucketdock.com/#app",
             "name": "BucketDock",
             "url": "https://bucketdock.com/",
-            "description": "BucketDock is a free, open-source S3 client for macOS. Browse buckets, preview files, and copy folders between Amazon S3, Cloudflare R2, Hetzner Object Storage, and other S3-compatible services.",
+            "description": "BucketDock is a free, open-source S3 client for macOS. Search across folders, preview files, and copy data between Amazon S3, Cloudflare R2, Hetzner Object Storage, and other S3-compatible services.",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "macOS",
             "processorRequirements": "Apple silicon or Intel",
             "image": "https://bucketdock.com/assets/icon-512.png",
             "screenshot": "https://bucketdock.com/assets/bucketdock-app-screenshot.png",
             "installUrl": "https://bucketdock.com/install/",
-            "downloadUrl": "https://github.com/bucketdock/bucketdock/releases/latest",
+            "downloadUrl": "https://github.com/bucketdock/bucketdock/releases",
             "softwareHelp": {
               "@type": "TechArticle",
               "@id": "https://bucketdock.com/docs/",
@@ -112,6 +112,14 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "BucketDock has built-in settings for Amazon S3, Cloudflare R2, and Hetzner Object Storage. Use the S3-Compatible option for services such as MinIO and Backblaze B2."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does searching a bucket download my files?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. BucketDock matches file names and paths without reading file contents. Your provider may charge for listing objects and reading metadata."
                 }
               },
               {
@@ -188,7 +196,7 @@
       <section class="hero">
         <h1>An open-source <span>S3 client for macOS</span></h1>
         <p>
-          Browse, preview, and transfer files across Amazon&nbsp;S3,
+          Search, preview, and transfer files across Amazon&nbsp;S3,
           Cloudflare&nbsp;R2, and Hetzner Object Storage in one window.
         </p>
         <div class="hero-actions">
@@ -226,18 +234,19 @@
               storage providers.
             </p>
             <p>
-              BucketDock transfers the files through your Mac and keeps the
-              originals in place. Follow each file in the transfer queue and
-              retry any that fail.
+              BucketDock keeps the originals in place and verifies each
+              copy’s size, supported headers, and custom metadata. If a
+              name is taken, choose <strong>Keep both</strong> or
+              <strong>Skip</strong>.
             </p>
             <a href="/copy-between-buckets/">How to copy a folder from S3 to R2 <span aria-hidden="true">→</span></a>
           </div>
           <a class="copy-preview" href="/assets/bucketdock-files-copy-screenshot.png">
             <img
               src="/assets/bucketdock-files-copy-screenshot.png"
-              alt="Choosing a destination bucket and folder in the Copy to dialog."
-              width="2624"
-              height="1784"
+              alt="BucketDock’s Copy dialog with the archive folder selected in the media-assets bucket on Cloudflare R2."
+              width="1596"
+              height="1286"
               loading="lazy"
             />
           </a>
@@ -245,27 +254,53 @@
 
         <div class="features">
           <div>
-            <h3>Switch accounts in the sidebar</h3>
+            <h3>Search across folders</h3>
             <p>
-              Save a connection for each account, then click a bucket to
-              open it. BucketDock stores secret access keys in the
-              <a href="/docs/#storage">macOS Keychain</a>.
+              In version 0.1.21 or later, type a name or path in
+              <strong>Filter</strong> and press <kbd>Return</kbd> to
+              <a href="/docs/#search">search a bucket or folder</a>,
+              including its subfolders.
             </p>
           </div>
           <div>
             <h3>Preview files in place</h3>
             <p>
-              Double-click an image, video, audio file, PDF, or text file
-              to preview it. Select a file and press <kbd>⌘I</kbd> to see
-              its <a href="/docs/#metadata">metadata</a>.
+              Double-click a file to <a href="/docs/#preview">preview
+              media, PDFs, or text</a>. Select a file and press
+              <kbd>⌘I</kbd> to see its <a href="/docs/#metadata">metadata</a>.
             </p>
           </div>
           <div>
             <h3>Upload and download folders</h3>
             <p>
-              Drag files into a bucket or choose <strong>Upload Folder</strong>
-              from the File menu. Select a folder and choose
-              <strong>Download</strong> to save it to your Mac.
+              Drag files into a bucket or choose <strong>Upload Folder</strong>.
+              BucketDock splits large uploads into parts and keeps your folder
+              structure when you <a href="/docs/#transfers">download files</a>.
+            </p>
+          </div>
+          <div>
+            <h3>Switch accounts in the sidebar</h3>
+            <p>
+              Save a connection for each account and
+              <a href="/docs/#test">test access to named buckets</a>.
+              BucketDock stores secret access keys in the
+              <a href="/docs/#storage">macOS Keychain</a>.
+            </p>
+          </div>
+          <div>
+            <h3>Manage a batch of transfers</h3>
+            <p>
+              BucketDock runs up to four transfers at once. Use the
+              <a href="/docs/#queue">transfer queue</a> to cancel a batch
+              or retry failed uploads, downloads, and copies.
+            </p>
+          </div>
+          <div>
+            <h3>Review files before deleting</h3>
+            <p>
+              Check the <a href="/docs/#delete">list of objects</a>,
+              their paths, and the total size before you confirm. Selecting
+              a folder includes everything inside it.
             </p>
           </div>
         </div>
@@ -299,6 +334,14 @@
               <a href="/docs/#hetzner">Hetzner Object Storage</a>. Use the
               <a href="/docs/#s3-compatible">S3-Compatible option</a>
               for services such as MinIO and Backblaze B2.
+            </p>
+          </details>
+          <details>
+            <summary>Does searching a bucket download my files?</summary>
+            <p>
+              No. BucketDock <a href="/docs/#search">matches file names and
+              paths</a> without reading file contents. Your provider may
+              charge for listing objects and reading metadata.
             </p>
           </details>
           <details>

@@ -134,8 +134,8 @@
         <h1>Connect Cloudflare R2 to BucketDock on macOS</h1>
         <p class="lead">
           To browse a Cloudflare R2 bucket on your Mac, choose
-          <strong>Cloudflare R2</strong> in BucketDock, enter your account ID,
-          and keep the region set to <code>auto</code>. If your key is limited
+          <strong>Cloudflare R2</strong> in BucketDock and enter your account ID.
+          BucketDock sets the region to <code>auto</code>. If your key is limited
           to specific buckets, enter their names in <strong>Buckets</strong>.
         </p>
 
@@ -170,7 +170,7 @@
             <tr><th scope="row">Account ID</th><td>Your Cloudflare account ID</td></tr>
             <tr>
               <th scope="row">Endpoint</th>
-              <td><code>https://&lt;ACCOUNT_ID&gt;.r2.cloudflarestorage.com</code></td>
+              <td><code>https://&lt;ACCOUNT_ID&gt;.<wbr>r2.<wbr>cloudflarestorage.com</code></td>
             </tr>
             <tr><th scope="row">Region</th><td><code>auto</code></td></tr>
             <tr><th scope="row">Access Key ID</th><td>The ID from your R2 token</td></tr>
@@ -188,13 +188,14 @@
         <p>
           If the bucket has a jurisdiction restriction, paste the full
           endpoint for that jurisdiction. For example, an EU bucket uses
-          <code>https://&lt;ACCOUNT_ID&gt;.eu.r2.cloudflarestorage.com</code>.
+          <code>https://&lt;ACCOUNT_ID&gt;.<wbr>eu.r2.<wbr>cloudflarestorage.com</code>.
           Create a separate connection for each endpoint.
         </p>
         <p>
-          Click <strong>Test</strong>, then <strong>Add</strong>. Open the
-          bucket in the sidebar. If you entered several names, open each
-          bucket to make sure your key can list its contents.
+          Click <strong>Test</strong>. BucketDock checks whether your key
+          can list objects in each named bucket and shows any failures.
+          Check the names and permissions, then click <strong>Add</strong>
+          and open a bucket in the sidebar.
         </p>
 
         <h2 id="troubleshooting">Troubleshoot an R2 connection</h2>
@@ -208,17 +209,24 @@
         </p>
         <h3 id="signature">How do I fix <code>SignatureDoesNotMatch</code>?</h3>
         <p>
-          Check the account ID and endpoint, remove any bucket name from the
-          URL, and set the region to <code>auto</code>. Re-enter the access
+          Check the account ID and endpoint and remove any bucket name from
+          the URL. If the region isn’t <code>auto</code>, check that you
+          selected <strong>Cloudflare R2</strong>. Re-enter the access
           key ID and matching secret access key from the same R2 token.
           Check both fields for stray spaces.
         </p>
         <h3 id="saved-connection">Why does the test pass only when I type the secret?</h3>
         <p>
-          Open <strong>Edit Connection</strong>, enter the secret again,
-          and click <strong>Save</strong>. If macOS asks for permission,
-          review the <a href="/install/#keychain">Keychain prompt</a>.
-          Reopen the saved connection and test it again.
+          A blank secret field uses the saved secret, which may no longer
+          match your access key ID. Right-click the connection and choose
+          <strong>Edit</strong>. Enter the matching secret,
+          <a href="/docs/#test">test the edited settings</a>, and click
+          <strong>Save</strong> if the test succeeds.
+        </p>
+        <p>
+          To check the saved settings, right-click the connection in the
+          sidebar and choose <strong>Test</strong>. If macOS asks for
+          permission, review the <a href="/install/#keychain">Keychain prompt</a>.
         </p>
 
         <h2>Work with your R2 bucket</h2>

@@ -25,9 +25,9 @@
     />
     <meta property="og:url" content="https://bucketdock.com/copy-between-buckets/" />
     <meta property="og:image" content="https://bucketdock.com/assets/bucketdock-files-copy-screenshot.png" />
-    <meta property="og:image:width" content="2624" />
-    <meta property="og:image:height" content="1784" />
-    <meta property="og:image:alt" content="BucketDock showing the destination bucket and folder picker for a copy." />
+    <meta property="og:image:width" content="1596" />
+    <meta property="og:image:height" content="1286" />
+    <meta property="og:image:alt" content="BucketDock’s Copy dialog with the archive folder selected in the media-assets bucket on Cloudflare R2." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Copy Files Between S3 Buckets on macOS | BucketDock" />
     <meta
@@ -35,7 +35,7 @@
       content="Copy files and folders between S3 buckets on your Mac, including from Amazon S3 to Cloudflare R2. See how transfers work and when a move deletes the source."
     />
     <meta name="twitter:image" content="https://bucketdock.com/assets/bucketdock-files-copy-screenshot.png" />
-    <meta name="twitter:image:alt" content="BucketDock showing the destination bucket and folder picker for a copy." />
+    <meta name="twitter:image:alt" content="BucketDock’s Copy dialog with the archive folder selected in the media-assets bucket on Cloudflare R2." />
 
     <script type="application/ld+json">
       {
@@ -142,15 +142,16 @@
         <h2 id="before-copying">What do I need before I start?</h2>
         <p>
           <a href="/docs/#add-connection">Add a connection</a> for each
-          account. Make sure you can list and read the files in the source
-          bucket and write to the destination. For a move, you’ll also need
+          account. Make sure you can list and read objects in both buckets
+          and write to the destination. BucketDock uses the destination’s
+          read access to verify each copy. For a move, you also need
           permission to delete the originals.
         </p>
         <p>
-          BucketDock downloads each file to temporary storage on your Mac,
-          then uploads it to the destination. Leave enough free disk space
-          for the files being transferred at the same time. Keep your Mac
-          awake and connected until the queue finishes.
+          Within one Amazon S3 connection, BucketDock can copy objects up to
+          5 GB directly on S3. Other bucket transfers use temporary disk
+          space on your Mac. Allow space for up to four files at a time
+          and keep your Mac awake until the transfers finish.
         </p>
 
         <h2 id="s3-to-r2">Copy a folder from Amazon S3 to Cloudflare R2</h2>
@@ -160,63 +161,74 @@
             and select the source bucket.
           </li>
           <li>
-            Select the folder you want to copy, such as <code>photos</code>,
-            and choose <strong>Copy to</strong> in the toolbar.
+            Right-click a folder such as <code>photos</code> and choose
+            <strong>Copy to</strong>. A folder includes all its subfolders.
+            For specific files, <a href="/docs/#search">search the bucket</a>,
+            check the matches you want, and choose <strong>Copy to</strong>
+            from <strong>More actions</strong> (…).
           </li>
           <li>
             Choose your <a href="/cloudflare-r2/">Cloudflare R2 connection</a>
-            and the destination bucket.
+            and the destination bucket, such as <code>media-assets</code>.
           </li>
           <li>
-            Select the bucket root or a folder inside it. To avoid replacing
-            files with the same name, use <strong>New Folder</strong> to
-            create an empty destination such as <code>archive</code>.
+            Select the bucket root or a folder inside it. Use
+            <strong>Load more</strong> to see more folders or
+            <strong>New Folder</strong> to create a destination such as
+            <code>archive</code>.
           </li>
           <li>
-            Check the path beside <strong>Copying to</strong>, then click
+            Check the destination beside <strong>Copying to</strong>, then click
             <strong>Copy</strong>. Follow each file in the
-            <a href="/docs/#transfers">transfer queue</a>.
+            <a href="/docs/#queue">transfer queue</a>.
           </li>
         </ol>
         <p>
           If you copy <code>photos</code> into <code>archive</code>, the file
-          <code>photos/trip/sunset.jpg</code> appears at
-          <code>archive/photos/trip/sunset.jpg</code> in R2.
-          The original stays in S3.
+          <code>photos/2025/sunset.jpg</code> appears at
+          <code>archive/photos/2025/sunset.jpg</code> in R2.
+          The original stays in S3. When you select multiple items,
+          BucketDock keeps their paths relative to the current folder.
         </p>
         <figure>
-          <a href="/assets/bucketdock-files-copy-screenshot.png">
+          <a class="copy-preview" href="/assets/bucketdock-files-copy-screenshot.png">
             <img
               src="/assets/bucketdock-files-copy-screenshot.png"
-              alt="BucketDock’s Copy dialog with a Hetzner bucket selected and its destination folders expanded."
-              width="2624"
-              height="1784"
+              alt="BucketDock’s Copy dialog with the archive folder selected in the media-assets bucket on Cloudflare R2."
+              width="1596"
+              height="1286"
               loading="lazy"
             />
           </a>
           <figcaption>
-            Look for the checkmark next to your destination. In this example,
-            the files will go to the root of a Hetzner bucket.
+            For a single item, <strong>Final path</strong> shows where the copy
+            will appear. Here it’s <code>media-assets/archive/photos/</code>.
           </figcaption>
         </figure>
 
+        <h2 id="conflicts">What if a name is already taken?</h2>
+        <p>
+          BucketDock lists the conflicting destinations before it starts a
+          copy or move. <strong>Keep both</strong> adds a number to each
+          incoming name that conflicts. <strong>Skip</strong> leaves those
+          items at the source. Skipping a folder skips everything inside it.
+          Both choices preserve the existing destination files.
+        </p>
+
         <h2 id="verify">Check the destination</h2>
         <p>
-          Refresh the destination bucket with <kbd>⌘R</kbd>. Check the
-          folder paths, compare file sizes, and preview a few files.
-          If your files rely on specific headers such as
-          <code>Cache-Control</code>, use
-          <a href="/docs/#metadata">Get Info</a> to check them on the
-          new objects.
+          BucketDock verifies the size, supported headers, and custom metadata
+          of each copy. Refresh the destination bucket with <kbd>⌘R</kbd>
+          and use <a href="/docs/#metadata">Get Info</a> to inspect values
+          such as <code>Content-Type</code> and <code>Cache-Control</code>.
         </p>
 
         <h2 id="move">When does a move delete the original?</h2>
         <p>
-          <strong>Move to</strong> copies data before deleting it. For
-          individually selected files, BucketDock removes each source file
-          after its own copy succeeds. For a selected folder, it waits until
-          every file in that folder has copied successfully before deleting
-          the source folder.
+          <strong>Move to</strong> waits until every copy in the move passes
+          verification before deleting any originals. BucketDock checks the
+          source and destination again before each deletion. If copying
+          fails, all originals stay in place.
         </p>
         <p>
           Use <strong>Copy to</strong> if you want to inspect the destination
@@ -226,12 +238,28 @@
 
         <h2 id="retry">What if a transfer stops halfway through?</h2>
         <p>
-          A failed or canceled file copy leaves its source in place.
-          Files that already finished may be in the destination bucket.
-          Check both buckets, fix any access or disk space issues, and
-          choose <strong>Retry</strong> for failed transfers. If you canceled
-          a transfer, select the missing files and start a new copy.
+          Check both buckets first. Canceling a transfer leaves completed
+          copies in place. If a move stopped during cleanup, some originals
+          may already be gone and others may still be in both buckets.
         </p>
+        <ul>
+          <li>
+            If a copy failed and the destination file is missing, fix any
+            access or disk space issues, then choose <strong>Retry</strong>.
+            If you edited either connection, start a new transfer.
+          </li>
+          <li>
+            For a move, choose <strong>Retry cleanup</strong> when available.
+            BucketDock rechecks both locations and retries only unconfirmed
+            deletions. This option expires if you quit the app, remove the
+            transfer entry, or change either connection.
+          </li>
+          <li>
+            If no retry option appears, start a new transfer for the files
+            still missing from the destination. Verify any copies already
+            there before removing their originals.
+          </li>
+        </ul>
       </article>
     </main>
 

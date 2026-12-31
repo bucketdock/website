@@ -94,8 +94,7 @@ strong {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: rgb(14 15 18 / 93%);
-  backdrop-filter: blur(18px);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -237,7 +236,8 @@ strong {
 }
 
 .app-preview,
-.copy-preview {
+.copy-preview,
+.search-preview {
   display: block;
   cursor: zoom-in;
   overflow: hidden;
@@ -277,21 +277,19 @@ strong {
   font-weight: 550;
 }
 
-.copy-preview {
+.copy-preview,
+.search-preview {
   border-color: var(--border);
 }
 
 .copy-preview img {
   width: 100%;
-  aspect-ratio: 1.4;
-  object-fit: cover;
-  transform: scale(1.35);
 }
 
 .features {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 36px 5%;
   margin-top: clamp(40px, 6vw, 76px);
 }
 
@@ -371,6 +369,12 @@ summary {
   margin-bottom: 24px;
 }
 
+.prose .copy-preview,
+.search-preview {
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
 .prose h2 {
   font-size: clamp(23px, 2.5vw, 28px);
   margin: 48px 0 16px;
@@ -448,6 +452,9 @@ pre code {
   display: grid;
   gap: 12px;
   margin-top: clamp(42px, 5vw, 72px);
+  /* Leave room for keyboard focus outlines inside the scrollable list. */
+  padding: 6px;
+  margin-left: -6px;
   border-right: 1px solid var(--border);
   font-size: 14px;
 }
@@ -491,6 +498,11 @@ figcaption {
   font-size: 14px;
   color: var(--body);
   text-align: center;
+}
+
+figcaption code {
+  display: inline-block;
+  max-width: 100%;
 }
 
 /* Installation */
@@ -562,7 +574,8 @@ footer {
     max-height: none;
     overflow: visible;
     margin-top: 32px;
-    padding-bottom: 24px;
+    padding: 0 0 24px;
+    margin-left: 0;
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
@@ -575,6 +588,7 @@ footer {
   }
   .copy-preview img {
     aspect-ratio: 1;
+    object-fit: cover;
   }
   .footer-inner {
     flex-direction: column;
@@ -608,7 +622,7 @@ footer {
     top: 100%;
     left: 0;
     right: 0;
-    flex-direction: column;
+    flex-flow: column nowrap;
     align-items: stretch;
     padding: 8px 20px 20px;
     background: var(--bg);
@@ -633,16 +647,15 @@ footer {
     max-width: 510px;
   }
   .transfer,
-  .features,
   #faq {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+  .features {
+    row-gap: 28px;
+  }
   .features h3 {
     margin-bottom: 6px;
-  }
-  .copy-preview img {
-    aspect-ratio: 1.34;
   }
   .prose .lead {
     font-size: 17px;

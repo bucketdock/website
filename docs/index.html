@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BucketDock Docs | S3 Setup and File Transfers on macOS</title>
+    <title>BucketDock Docs | S3 Setup, Search and Transfers on macOS</title>
     <meta
       name="description"
-      content="Connect Amazon S3, Cloudflare R2, Hetzner, or a custom S3 endpoint to BucketDock. Learn how to browse buckets, transfer files, and edit object metadata."
+      content="Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata."
     />
     <meta name="robots" content="max-image-preview:large" />
     <meta name="theme-color" content="#0e0f12" />
@@ -18,10 +18,10 @@
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="BucketDock" />
-    <meta property="og:title" content="BucketDock Docs | S3 Setup and File Transfers on macOS" />
+    <meta property="og:title" content="BucketDock Docs | S3 Setup, Search and Transfers on macOS" />
     <meta
       property="og:description"
-      content="Connect Amazon S3, Cloudflare R2, Hetzner, or a custom S3 endpoint to BucketDock. Learn how to browse buckets, transfer files, and edit object metadata."
+      content="Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata."
     />
     <meta property="og:url" content="https://bucketdock.com/docs/" />
     <meta property="og:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
@@ -29,10 +29,10 @@
     <meta property="og:image:height" content="1784" />
     <meta property="og:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BucketDock Docs | S3 Setup and File Transfers on macOS" />
+    <meta name="twitter:title" content="BucketDock Docs | S3 Setup, Search and Transfers on macOS" />
     <meta
       name="twitter:description"
-      content="Connect Amazon S3, Cloudflare R2, Hetzner, or a custom S3 endpoint to BucketDock. Learn how to browse buckets, transfer files, and edit object metadata."
+      content="Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata."
     />
     <meta name="twitter:image" content="https://bucketdock.com/assets/bucketdock-app-screenshot.png" />
     <meta name="twitter:image:alt" content="BucketDock showing folders in a Hetzner bucket and the progress of file transfers." />
@@ -43,9 +43,9 @@
         "@type": "TechArticle",
         "@id": "https://bucketdock.com/docs/",
         "url": "https://bucketdock.com/docs/",
-        "name": "BucketDock Docs | S3 Setup and File Transfers on macOS",
+        "name": "BucketDock Docs | S3 Setup, Search and Transfers on macOS",
         "headline": "BucketDock documentation",
-        "description": "Connect Amazon S3, Cloudflare R2, Hetzner, or a custom S3 endpoint to BucketDock. Learn how to browse buckets, transfer files, and edit object metadata.",
+        "description": "Connect your S3 storage to BucketDock on macOS. Search a bucket or folder, preview files, manage transfers, and edit object metadata.",
         "image": "https://bucketdock.com/assets/bucketdock-app-screenshot.png",
         "inLanguage": "en",
         "isPartOf": {
@@ -102,9 +102,13 @@
         <strong>On this page</strong>
         <a href="#install">Install BucketDock</a>
         <a href="#add-connection">Add a connection</a>
-        <a href="#browse">Browse and preview</a>
+        <a href="#browse">Browse and filter</a>
+        <a href="#search">Search a bucket</a>
+        <a href="#preview">Preview files</a>
         <a href="#transfers">Upload and download</a>
+        <a href="#queue">Transfer queue</a>
         <a href="#copy">Copy and move</a>
+        <a href="#delete">Delete objects</a>
         <a href="#metadata">Edit metadata</a>
         <a href="#shortcuts">Keyboard shortcuts</a>
         <a href="#storage">Keychain and local data</a>
@@ -115,8 +119,9 @@
         <h1>BucketDock documentation</h1>
         <p class="lead">
           BucketDock is an open-source S3 client for macOS. Connect your Mac
-          directly to your storage provider, then browse buckets and transfer
-          files using your existing access keys.
+          directly to your storage provider, then browse buckets,
+          <a href="#search">search across folders</a>, and transfer files
+          using your existing access keys.
         </p>
 
         <h2 id="install">Install BucketDock</h2>
@@ -153,6 +158,20 @@
           </li>
         </ol>
 
+        <h3 id="test">Test a new or edited connection</h3>
+        <p>
+          Right-click a saved connection in the sidebar and choose
+          <strong>Edit</strong>. Change the endpoint or region, then click
+          <strong>Test</strong> to try the new settings before saving.
+          Leave <strong>Secret Access Key</strong> blank to use the saved secret.
+        </p>
+        <p>
+          If you entered bucket names, BucketDock tries to list objects in
+          each one and shows which checks failed. With no names, it tries
+          to list the account’s buckets. A successful test confirms listing
+          access only. Uploads and deletions require separate permissions.
+        </p>
+
         <h3 id="amazon-s3">Amazon S3</h3>
         <p>
           Choose <strong>AWS S3</strong> and enter your bucket’s AWS region,
@@ -165,8 +184,8 @@
         <h3 id="cloudflare-r2">Cloudflare R2</h3>
         <p>
           Select <strong>Cloudflare R2</strong> and enter your Cloudflare
-          account ID. Keep <strong>Region</strong> set to <code>auto</code>
-          and enter bucket names separately from the account endpoint.
+          account ID. BucketDock sets <strong>Region</strong> to
+          <code>auto</code>. Enter bucket names separately from the account endpoint.
           See the <a href="/cloudflare-r2/">Cloudflare R2 setup guide</a>
           for a complete example and help with connection errors.
         </p>
@@ -187,7 +206,7 @@
           <code>us-east-1</code>. Use the values for your server.
         </p>
 
-        <h2 id="browse">Browse buckets and preview files</h2>
+        <h2 id="browse">Browse and filter large buckets</h2>
         <p>
           Select a bucket in the sidebar. BucketDock displays S3 prefixes as
           folders. Expand a folder with the arrow beside its name, or open it
@@ -195,34 +214,130 @@
         </p>
         <ul>
           <li>
-            Type part of a name in <strong>Filter</strong> to narrow the
-            current list. Click a column heading to sort, then click again to
-            reverse the order. Drag a column edge to make room for long names.
+            Choose <strong>Load more</strong> for the next page. Each
+            expanded folder has its own pages.
           </li>
           <li>
-            Double-click a file to preview an image, PDF, text document,
-            audio clip, or video in the app.
+            Type in <strong>Filter</strong> to narrow the rows already
+            loaded. Click a column heading to sort those rows or drag its
+            edge to resize it.
           </li>
           <li>
-            Right-click a folder and choose <strong>Folder Size</strong> or
-            click its <strong>Size</strong> cell to calculate the total size
-            of all files in that folder and its subfolders.
+            <strong>Select All</strong> checks the loaded files and folders
+            at the current level. A checked folder includes all its contents.
+            While filtering or searching, <strong>Select All</strong> checks
+            only the matching files loaded so far.
+          </li>
+          <li>
+            Click the dash in the <strong>Size</strong> column to measure a
+            folder and all its subfolders. With the filter cleared, you can
+            also right-click the folder and choose <strong>Folder Size</strong>.
           </li>
         </ul>
+        <p>
+          To work with several items, check their boxes and use
+          <strong>More actions</strong> (…) in the toolbar. Right-clicking
+          a row clears the selection and opens a menu for that item alone.
+        </p>
+
+        <h2 id="search">Search a bucket and its subfolders</h2>
+        <p>
+          In <a href="/install/#downloads">BucketDock 0.1.21 or later</a>,
+          recursive search matches file names and paths without downloading
+          file contents.
+        </p>
+        <ol>
+          <li>
+            Open the bucket root to search the whole bucket. Open a folder
+            first to limit the search to that folder and its subfolders.
+          </li>
+          <li>
+            Press <kbd>⌘F</kbd> to focus <strong>Filter</strong>. Type part
+            of a file name or relative path, then press <kbd>Return</kbd>
+            or click <strong>Search</strong> (the magnifying glass).
+          </li>
+          <li>
+            Press <kbd>Esc</kbd> to return to your filter and expanded folders.
+            To browse a result’s folder instead, right-click the file and
+            choose <strong>Open containing folder</strong>. This clears the filter.
+          </li>
+        </ol>
+        <figure>
+          <a class="search-preview" href="/assets/bucketdock-search-screenshot.png">
+            <img
+              src="/assets/bucketdock-search-screenshot.png"
+              alt="Searching for sunset finds photos/2025/sunset.jpg and photos/2024/Sunset.jpg among 2,842 objects."
+              width="1560"
+              height="420"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>
+            Search ignores case, so <code>sunset</code> finds both files.
+            Enter <code>2025/sun</code> to match just the 2025 photo.
+          </figcaption>
+        </figure>
+        <h3>Continue a large search</h3>
+        <p>
+          The search bar shows how many objects BucketDock has scanned and
+          how many matched. BucketDock checks up to ten pages at a time.
+          If it finds 1,000 new matches sooner, it finishes that page and
+          pauses. Choose <strong>Search more</strong> to continue.
+          New results stay unselected.
+        </p>
+        <p>
+          <strong>Cancel</strong> keeps results from completed pages.
+          <strong>Resume</strong> continues from there. If a page fails,
+          <strong>Retry</strong> requests that page again. If a transfer
+          changes the results, use <strong>Refresh</strong> to start over.
+          Your provider may charge for listing objects and reading metadata.
+        </p>
+
+        <h2 id="preview">Preview files on your Mac</h2>
+        <p>
+          Double-click a file to preview the first 4 MiB of text or a supported
+          image, audio file, video, or PDF up to 32 MiB. PDF previews show
+          the first page.
+        </p>
+        <p>
+          For a larger file or the full PDF, choose <strong>Download</strong>
+          or <strong>Open in browser</strong> in the preview. Only the browser
+          option creates a temporary link. It expires after five minutes.
+        </p>
 
         <h2 id="transfers">Upload and download files and folders</h2>
         <p>
-          To upload files, open the destination folder and drag files into
-          the window. To upload a whole folder, choose
-          <strong>File &gt; Upload Folder</strong>. To download files or
-          folders, select them and choose <strong>Download</strong>.
+          Open the destination folder and drag files into the window.
+          To upload a whole folder, choose <strong>File &gt; Upload Folder</strong>.
+          BucketDock skips symbolic links and empty folders.
         </p>
         <p>
-          The <strong>Transfers</strong> panel shows the progress of uploads,
-          downloads, copies, and bulk deletions. Cancel a running transfer or
-          choose <strong>Retry</strong> on a failed one. Use
-          <strong>Clear finished</strong> to remove completed entries from
-          the list.
+          BucketDock splits large uploads into parts based on file size.
+          If a file with the same name already exists, rename the new file
+          or choose another folder.
+        </p>
+        <p>
+          Select files or folders and choose <strong>Download</strong>.
+          For one file, choose a name and location in the Save dialog.
+          For a folder or multiple files, choose a destination folder.
+          BucketDock keeps the folder structure, skips empty folders, and
+          adds a number to new copies if local files already exist.
+        </p>
+
+        <h3 id="queue">Manage the transfer queue</h3>
+        <p>
+          BucketDock runs up to four transfers at once and queues the rest.
+          In <strong>Transfers</strong>, cancel one transfer or choose
+          <strong>Cancel batch</strong> for the group. Your provider may
+          already have completed some requests.
+        </p>
+        <p>
+          Use <strong>Retry</strong> for a failed upload, download, or copy,
+          or <strong>Retry failed</strong> for a batch. If you changed a
+          connection’s settings, start a new transfer. For an interrupted
+          move, <a href="/copy-between-buckets/#retry">check both buckets
+          before retrying cleanup</a>. <strong>Clear finished</strong> removes
+          completed and canceled entries and keeps failures visible.
         </p>
 
         <h2 id="copy">Copy or move files between buckets</h2>
@@ -233,32 +348,57 @@
           confirm the transfer.
         </p>
         <p>
-          Transfers run through your Mac, even across providers. Learn
+          If a name is taken, <strong>Keep both</strong> adds a number to
+          the incoming name. <strong>Skip</strong> leaves the conflicting
+          file or entire folder at the source. See
           <a href="/copy-between-buckets/">how to copy a folder from
-          Amazon S3 to Cloudflare R2</a> and what happens if a move stops
-          halfway through.
+          Amazon S3 to Cloudflare R2</a> and how BucketDock verifies a move.
         </p>
         <p>
           To change a path within the same bucket, choose
-          <strong>Rename</strong> and enter a path such as
-          <code>archive/photos/sunset.jpg</code>. Renaming a folder copies
-          the files under its prefix and then deletes the originals.
+          <strong>Rename</strong> and enter a path relative to the item’s
+          parent folder, such as <code>archive/sunset.jpg</code>. Renaming a
+          folder copies its contents before deleting the originals. Each
+          object must be 5 GB or smaller.
+        </p>
+
+        <h2 id="delete">Review and delete objects</h2>
+        <p>
+          Select the items and press <kbd>Delete</kbd>. A selected folder
+          includes all its contents, even files on pages you haven’t loaded.
+          To delete only certain files, use <a href="#search">Search</a>
+          and select the individual matches.
+        </p>
+        <p>
+          Check the bucket, paths, object count, and total size before you
+          confirm. If deletion stops partway through, refresh the folder and
+          review the remaining objects before trying again.
         </p>
 
         <h2 id="metadata">View and edit object metadata</h2>
         <p>
           Right-click a file and choose <strong>Get Info</strong> to see its
-          object key, size, ETag, storage class, and headers. To change how
-          browsers handle a file, choose <strong>Edit Headers</strong>.
+          key, size, modification date, ETag, headers, and custom metadata.
+          The <strong>Storage</strong> column in the file list shows the
+          storage class.
+        </p>
+        <p>
+          To change how browsers handle a file, right-click it and choose
+          <strong>Edit Headers</strong>.
           For example, set <code>Content-Type</code> to <code>image/png</code>
           for a PNG served as a generic download.
         </p>
         <p>
           You can also edit <code>Cache-Control</code>,
           <code>Content-Disposition</code>, <code>Content-Encoding</code>,
-          <code>Content-Language</code>, and custom metadata. The
-          <strong>Type</strong> column updates as BucketDock reads each
-          file’s <code>Content-Type</code> from your provider.
+          <code>Content-Language</code>, and custom metadata on objects
+          up to 5 GB. If the object changes while you edit it, reopen
+          <strong>Edit Headers</strong> to review the latest values.
+        </p>
+        <p>
+          The <strong>Type</strong> column reads <code>Content-Type</code>
+          as files come into view. It shows the file extension or a dash
+          while the type is unknown.
         </p>
 
         <h2 id="shortcuts">Keyboard shortcuts</h2>
@@ -270,12 +410,14 @@
             <tr><td>⌘N</td><td>Add a connection</td></tr>
             <tr><td>⇧⌘N</td><td>Create a folder</td></tr>
             <tr><td>⌘U</td><td>Upload files</td></tr>
-            <tr><td>⌘R</td><td>Refresh the current list</td></tr>
+            <tr><td>⌘F</td><td>Focus the filter or search field</td></tr>
+            <tr><td>⌘R</td><td>Refresh the current list or restart a finished or paused search</td></tr>
             <tr><td>⌘[</td><td>Go back</td></tr>
             <tr><td>⌘]</td><td>Go forward</td></tr>
-            <tr><td>⌘A</td><td>Select all visible items</td></tr>
+            <tr><td>⌘A</td><td>Select loaded items or matching files in the list</td></tr>
             <tr><td>⌘I</td><td>Show Get Info for one file</td></tr>
-            <tr><td>Return</td><td>Open the selected folder</td></tr>
+            <tr><td>Return</td><td>Search from the filter field or open the selected folder in the list</td></tr>
+            <tr><td>Esc</td><td>Close search and restore the previous filter</td></tr>
             <tr><td>Delete</td><td>Review the selection before deleting it</td></tr>
           </tbody>
         </table>
