@@ -56,7 +56,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=2" />
     <script src="/site.js" defer></script>
   </head>
   <body>
@@ -99,6 +99,14 @@
     </header>
 
     <main class="container docs-layout">
+      <header class="prose">
+        <h1>BucketDock documentation</h1>
+        <p class="lead">
+          To open your first bucket, you’ll need an access key ID and
+          secret access key from your storage provider. If your key only
+          works with certain buckets, have their names handy too.
+        </p>
+      </header>
       <nav class="contents" aria-label="On this page">
         <strong>On this page</strong>
         <a href="#install">Install BucketDock</a>
@@ -119,13 +127,6 @@
         <a href="#not-yet">Preview limitations</a>
       </nav>
       <article class="prose">
-        <h1>BucketDock documentation</h1>
-        <p class="lead">
-          To open your first bucket, you’ll need an access key ID and
-          secret access key from your storage provider. If your key only
-          works with certain buckets, have their names handy too.
-        </p>
-
         <h2 id="install">Install BucketDock</h2>
         <p>
           <a href="/install/">Download BucketDock for macOS</a>, open the
@@ -463,10 +464,10 @@
           prerequisites</a> for the Node.js, pnpm, and Rust versions.
           Then run these commands in Terminal.
         </p>
-        <pre><code>git clone https://github.com/bucketdock/bucketdock.git
-cd bucketdock
-pnpm install
-pnpm tauri build</code></pre>
+        <pre><code>git clone https://github.com/<wbr>bucketdock/bucketdock.git</code>
+<code>cd bucketdock</code>
+<code>pnpm install --frozen-lockfile</code>
+<code>pnpm tauri build</code></pre>
         <p>
           The build places the app and disk image in
           <code>src-tauri/target/release/bundle/</code>.
